@@ -23,7 +23,9 @@ pipeline {
   }
 
   environment {
-    CI_IMAGE   = "voyage-ci:${env.BUILD_NUMBER}"
+    // One moving tag: the previous CI image stays on disk, so its package layer is reused as
+    // cache (deleting it after each build made every test stage reinstall everything: ~3 min)
+    CI_IMAGE   = 'voyage-ci:latest'
     SMOKE_NAME = "voyage-smoke-${env.BUILD_NUMBER}"
     SMOKE_PORT = '18090'
     NAMESPACE  = 'voyage'
@@ -111,7 +113,8 @@ pipeline {
 
   post {
     always {
-      sh 'docker image rm "$CI_IMAGE" >/dev/null 2>&1 || true'
+      // remove only OUR superseded CI images (untagged, labelled voyage.ci), never anything else
+      sh 'docker image prune -f --filter "label=voyage.ci=true" >/dev/null 2>&1 || true'
     }
     success { echo "Released ${env.API_IMAGE}" }
     failure { echo 'Pipeline failed: the version in service was not changed (or was rolled back).' }

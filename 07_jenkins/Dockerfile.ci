@@ -3,6 +3,8 @@
 # Jenkins builds it for every commit and runs the test suite and the smoke tests inside it, so
 # tests never depend on what happens to be installed on the Jenkins machine.
 FROM python:3.13-slim
+# label used by the Jenkinsfile to clean up ONLY superseded CI images
+LABEL voyage.ci="true"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /src
 COPY 04_docker/requirements-api.lock 07_jenkins/requirements-ci.lock ./
