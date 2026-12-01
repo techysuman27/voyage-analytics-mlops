@@ -1,0 +1,208 @@
+Build #4: SUCCESS in 7367 s (commit da8f45d → voyage-api:git-da8f45d)
+cause: Started by an SCM change
+  Declarative: Checkout SCM SUCCESS         1.6 s
+  Checkout               SUCCESS         1.0 s
+  Unit tests             SUCCESS      7062.8 s
+  Build image            SUCCESS       250.9 s
+  Smoke test image       SUCCESS        10.6 s
+  Deploy to Kubernetes   SUCCESS        23.8 s
+  Verify deployment      SUCCESS         3.9 s
+  Declarative: Post Actions SUCCESS         1.5 s
+tests: 60 total, 0 failed, 4 skipped
+
+Started by an SCM change
+Checking out git file:///repo into /var/jenkins_home/workspace/voyage-api@script/cf4609fd1e45c6f43e29e579347988189af9ee5d9a5c9476add676eb589c7c55 to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/voyage-api@script/cf4609fd1e45c6f43e29e579347988189af9ee5d9a5c9476add676eb589c7c55/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///repo # timeout=10
+Fetching upstream changes from file:///repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision da8f45d4bf69a72ba824ee8df67db4e62c2c99e8 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f da8f45d4bf69a72ba824ee8df67db4e62c2c99e8 # timeout=10
+Commit message: "Revert "Loosen the quality gate: allow a new model up to 50% worse than the champion""
+ > git rev-list --no-walk db9a85ab7781a77166661edc4af5a918e4463dfb # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/voyage-api
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/voyage-api/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///repo # timeout=10
+Fetching upstream changes from file:///repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision da8f45d4bf69a72ba824ee8df67db4e62c2c99e8 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f da8f45d4bf69a72ba824ee8df67db4e62c2c99e8 # timeout=10
+Commit message: "Revert "Loosen the quality gate: allow a new model up to 50% worse than the champion""
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-01T01:50:19.355Z] Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-01T01:50:19.984Z] + git rev-parse --short HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
+[2026-12-01T01:50:20.415Z] + git log -1 --format=Commit %h by %an: %s
+[2026-12-01T01:50:20.415Z] Commit da8f45d by Suman Sadhukhan: Revert "Loosen the quality gate: allow a new model up to 50% worse than the champion"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests)
+[Pipeline] sh
+[2026-12-01T01:50:20.856Z] + docker build -q -f 07_jenkins/Dockerfile.ci -t voyage-ci:latest .
+[2026-12-01T01:50:21.107Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-01T01:50:21.108Z]             Install the buildx component to build images with BuildKit:
+[2026-12-01T01:50:21.108Z]             https://docs.docker.com/go/buildx/
+[2026-12-01T01:50:21.108Z] 
+[2026-12-01T01:52:57.391Z] sha256:4fa6e29b60abedcf7baabe57a0b5a48123068d6a0c930c71e762c827deb1e38b
+[Pipeline] sh
+[2026-12-01T01:52:57.898Z] + docker rm -f ci-tests-4
+[2026-12-01T01:52:57.899Z] + set +e
+[2026-12-01T01:52:57.899Z] + docker run --name ci-tests-4 voyage-ci:latest python -m pytest -q -p no:cacheprovider --junitxml=/tmp/junit.xml
+[2026-12-01T03:47:39.934Z] ...................................ss..........ss...........             [100%]
+[2026-12-01T03:47:39.985Z] 56 passed, 4 skipped in 130.47s (0:02:10)
+[2026-12-01T03:47:48.265Z] + status=0
+[2026-12-01T03:47:48.265Z] + set -e
+[2026-12-01T03:47:48.265Z] + docker cp ci-tests-4:/tmp/junit.xml junit.xml
+[2026-12-01T03:47:51.964Z] + docker rm -f ci-tests-4
+[2026-12-01T03:47:53.113Z] + exit 0
+Post stage
+[Pipeline] junit
+[2026-12-01T03:47:57.237Z] Recording test results
+[2026-12-01T03:48:01.958Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build image)
+[Pipeline] sh
+[2026-12-01T03:48:04.722Z] + docker build -q -f 04_docker/Dockerfile.api -t voyage-api:git-da8f45d .
+[2026-12-01T03:48:04.974Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-01T03:48:04.974Z]             Install the buildx component to build images with BuildKit:
+[2026-12-01T03:48:04.974Z]             https://docs.docker.com/go/buildx/
+[2026-12-01T03:48:04.974Z] 
+[2026-12-01T03:52:12.775Z] sha256:2bbbe5450be3293dfd6b252864c12bc3226c9e37500d82e134e6d57275e5b8d7
+[Pipeline] sh
+[2026-12-01T03:52:13.624Z] + docker image ls voyage-api:git-da8f45d --format built {{.Repository}}:{{.Tag}} ({{.Size}})
+[2026-12-01T03:52:14.188Z] built voyage-api:git-da8f45d (663MB)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test image)
+[Pipeline] sh
+[2026-12-01T03:52:15.306Z] + docker rm -f voyage-smoke-4
+[Pipeline] sh
+[2026-12-01T03:52:15.776Z] + docker run -d --name voyage-smoke-4 -p 18090:8000 voyage-api:git-da8f45d
+[2026-12-01T03:52:16.027Z] 91ca150610124a7b54c137c1d3c60e2b2276de342ac2e5d9f59fd56144199f45
+[Pipeline] sh
+[2026-12-01T03:52:17.063Z] + docker run --rm voyage-ci:latest python 04_docker/smoke_test.py --base http://host.docker.internal:18090 --wait 90
+[2026-12-01T03:52:19.636Z] Smoke test against http://host.docker.internal:18090
+[2026-12-01T03:52:23.781Z]   ✅ ready after 4.1 s
+[2026-12-01T03:52:23.781Z]   ✅ serves flight-price-regressor v3 (expected v3)
+[2026-12-01T03:52:23.781Z]   ✅ Recife→Floria firstClass/FlyingDrops: 1391.01 vs real 1434.38 (3.0% off)
+[2026-12-01T03:52:23.781Z]   ✅ Floria→Recife firstClass/FlyingDrops: 1244.33 vs real 1292.29 (3.7% off)
+[2026-12-01T03:52:23.781Z]   ✅ Brasil→Floria firstClass/CloudFy: 1554.67 vs real 1487.52 (4.5% off)
+[2026-12-01T03:52:23.781Z]   ✅ bad request → 400 (expected 400): missing field(s): agency
+[2026-12-01T03:52:23.781Z]   ✅ bad request → 422 (expected 422): no flights are sold from Rio de Janeiro (RJ) to Salvador (BH
+[2026-12-01T03:52:23.781Z]   ✅ bad request → 422 (expected 422): FlyingDrops does not sell economic (sells: ['firstClass'])
+[2026-12-01T03:52:23.781Z]   ✅ unknown path → 404
+[2026-12-01T03:52:23.781Z] 
+[2026-12-01T03:52:23.782Z] SMOKE TEST PASSED
+Post stage
+[Pipeline] sh
+[2026-12-01T03:52:24.470Z] + docker rm -f voyage-smoke-4
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to Kubernetes)
+[Pipeline] sh
+[2026-12-01T03:52:27.263Z] + kubectl -n voyage get deployment voyage-api -o jsonpath={.spec.template.spec.containers[0].image}
+[Pipeline] sh
+[2026-12-01T03:52:28.543Z] + cat previous_image.txt
+[2026-12-01T03:52:28.543Z] + echo previous image: voyage-api:git-c741667 → new image: voyage-api:git-da8f45d
+[2026-12-01T03:52:28.543Z] previous image: voyage-api:git-c741667 → new image: voyage-api:git-da8f45d
+[Pipeline] sh
+[2026-12-01T03:52:28.923Z] + kubectl -n voyage set image deployment/voyage-api api=voyage-api:git-da8f45d
+[2026-12-01T03:52:29.479Z] deployment.apps/voyage-api image updated
+[Pipeline] sh
+[2026-12-01T03:52:29.941Z] + kubectl -n voyage annotate deployment/voyage-api --overwrite kubernetes.io/change-cause=Jenkins build 4: voyage-api:git-da8f45d
+[2026-12-01T03:52:30.193Z] deployment.apps/voyage-api annotated
+[Pipeline] sh
+[2026-12-01T03:52:30.551Z] + kubectl -n voyage rollout status deployment/voyage-api --timeout=240s
+[2026-12-01T03:52:31.106Z] Waiting for deployment "voyage-api" rollout to finish: 1 out of 2 new replicas have been updated...
+[2026-12-01T03:52:39.143Z] Waiting for deployment "voyage-api" rollout to finish: 1 out of 2 new replicas have been updated...
+[2026-12-01T03:52:39.143Z] Waiting for deployment "voyage-api" rollout to finish: 1 out of 2 new replicas have been updated...
+[2026-12-01T03:52:39.143Z] Waiting for deployment "voyage-api" rollout to finish: 1 old replicas are pending termination...
+[2026-12-01T03:52:49.041Z] Waiting for deployment "voyage-api" rollout to finish: 1 old replicas are pending termination...
+[2026-12-01T03:52:49.041Z] deployment "voyage-api" successfully rolled out
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify deployment)
+[Pipeline] sh
+[2026-12-01T03:52:49.686Z] + docker run --rm voyage-ci:latest python 04_docker/smoke_test.py --base http://host.docker.internal:8080 --wait 60
+[2026-12-01T03:52:52.189Z] Smoke test against http://host.docker.internal:8080
+[2026-12-01T03:52:52.189Z]   ✅ ready after 0.0 s
+[2026-12-01T03:52:52.189Z]   ✅ serves flight-price-regressor v3 (expected v3)
+[2026-12-01T03:52:52.189Z]   ✅ Recife→Floria firstClass/FlyingDrops: 1391.01 vs real 1434.38 (3.0% off)
+[2026-12-01T03:52:52.189Z]   ✅ Floria→Recife firstClass/FlyingDrops: 1244.33 vs real 1292.29 (3.7% off)
+[2026-12-01T03:52:52.189Z]   ✅ Brasil→Floria firstClass/CloudFy: 1554.67 vs real 1487.52 (4.5% off)
+[2026-12-01T03:52:52.189Z]   ✅ bad request → 400 (expected 400): missing field(s): agency
+[2026-12-01T03:52:52.189Z]   ✅ bad request → 422 (expected 422): no flights are sold from Rio de Janeiro (RJ) to Salvador (BH
+[2026-12-01T03:52:52.189Z]   ✅ bad request → 422 (expected 422): FlyingDrops does not sell economic (sells: ['firstClass'])
+[2026-12-01T03:52:52.189Z]   ✅ unknown path → 404
+[2026-12-01T03:52:52.189Z] 
+[2026-12-01T03:52:52.189Z] SMOKE TEST PASSED
+[Pipeline] sh
+[2026-12-01T03:52:52.760Z] + kubectl -n voyage rollout history deployment/voyage-api
+[2026-12-01T03:52:52.760Z] + tail -3
+[2026-12-01T03:52:53.012Z] 5         Jenkins build 2: voyage-api:git-c741667
+[2026-12-01T03:52:53.012Z] 6         Jenkins build 4: voyage-api:git-da8f45d
+[2026-12-01T03:52:53.012Z] 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-12-01T03:52:53.653Z] + docker image prune -f --filter label=voyage.ci=true
+[Pipeline] echo
+[2026-12-01T03:52:54.651Z] Released voyage-api:git-da8f45d
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

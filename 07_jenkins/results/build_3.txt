@@ -1,0 +1,161 @@
+Build #3: FAILURE in 196 s (commit db9a85a → voyage-api:git-db9a85a)
+cause: Started by an SCM change
+  Declarative: Checkout SCM SUCCESS         1.0 s
+  Checkout               SUCCESS         1.0 s
+  Unit tests             FAILED        184.2 s
+  Build image            FAILED          1.0 s
+  Smoke test image       FAILED          0.2 s
+  Deploy to Kubernetes   FAILED          0.2 s
+  Verify deployment      FAILED          0.2 s
+  Declarative: Post Actions SUCCESS         2.5 s
+tests: 60 total, 1 failed, 4 skipped
+
+Started by an SCM change
+Checking out git file:///repo into /var/jenkins_home/workspace/voyage-api@script/cf4609fd1e45c6f43e29e579347988189af9ee5d9a5c9476add676eb589c7c55 to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/voyage-api@script/cf4609fd1e45c6f43e29e579347988189af9ee5d9a5c9476add676eb589c7c55/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///repo # timeout=10
+Fetching upstream changes from file:///repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision db9a85ab7781a77166661edc4af5a918e4463dfb (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f db9a85ab7781a77166661edc4af5a918e4463dfb # timeout=10
+Commit message: "Loosen the quality gate: allow a new model up to 50% worse than the champion"
+ > git rev-list --no-walk c7416678726cb306d55ea8be454e9e1a0b7556f0 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/voyage-api
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/voyage-api/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///repo # timeout=10
+Fetching upstream changes from file:///repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision db9a85ab7781a77166661edc4af5a918e4463dfb (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f db9a85ab7781a77166661edc4af5a918e4463dfb # timeout=10
+Commit message: "Loosen the quality gate: allow a new model up to 50% worse than the champion"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-01T01:44:17.785Z] Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-01T01:44:18.304Z] + git rev-parse --short HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
+[2026-12-01T01:44:18.725Z] + git log -1 --format=Commit %h by %an: %s
+[2026-12-01T01:44:18.725Z] Commit db9a85a by Suman Sadhukhan: Loosen the quality gate: allow a new model up to 50% worse than the champion
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests)
+[Pipeline] sh
+[2026-12-01T01:44:19.360Z] + docker build -q -f 07_jenkins/Dockerfile.ci -t voyage-ci:3 .
+[2026-12-01T01:44:19.361Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-01T01:44:19.361Z]             Install the buildx component to build images with BuildKit:
+[2026-12-01T01:44:19.361Z]             https://docs.docker.com/go/buildx/
+[2026-12-01T01:44:19.361Z] 
+[2026-12-01T01:47:10.642Z] sha256:4364d4e586fa2607a31fafe32a0a5ce10ed6abdb2b7905a139237f151fb750c7
+[Pipeline] sh
+[2026-12-01T01:47:11.276Z] + docker rm -f ci-tests-3
+[2026-12-01T01:47:11.527Z] + set +e
+[2026-12-01T01:47:11.528Z] + docker run --name ci-tests-3 voyage-ci:3 python -m pytest -q -p no:cacheprovider --junitxml=/tmp/junit.xml
+[2026-12-01T01:47:19.037Z] ...................................ss..........ss.......F...             [100%]
+[2026-12-01T01:47:19.037Z] =================================== FAILURES ===================================
+[2026-12-01T01:47:19.037Z] ___________________________ test_quality_gate_rules ____________________________
+[2026-12-01T01:47:19.037Z] 
+[2026-12-01T01:47:19.037Z]     def test_quality_gate_rules():
+[2026-12-01T01:47:19.037Z]         ok, _ = regression.quality_gate(40, baseline_rmse=200, champion_rmse=None)
+[2026-12-01T01:47:19.037Z]         assert ok
+[2026-12-01T01:47:19.038Z]         ok, reasons = regression.quality_gate(150, baseline_rmse=200, champion_rmse=None)
+[2026-12-01T01:47:19.038Z]         assert not ok and reasons[0].startswith("FAIL")       # not 50% better than the baseline
+[2026-12-01T01:47:19.038Z]         ok, reasons = regression.quality_gate(50, baseline_rmse=200, champion_rmse=40)
+[2026-12-01T01:47:19.038Z] >       assert not ok and reasons[1].startswith("FAIL")       # > 5% worse than the champion
+[2026-12-01T01:47:19.038Z]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-01T01:47:19.038Z] E       assert (not True)
+[2026-12-01T01:47:19.038Z] 
+[2026-12-01T01:47:19.038Z] tests/test_regression.py:91: AssertionError
+[2026-12-01T01:47:19.038Z] =========================== short test summary info ============================
+[2026-12-01T01:47:19.038Z] FAILED tests/test_regression.py::test_quality_gate_rules - assert (not True)
+[2026-12-01T01:47:19.038Z] 1 failed, 55 passed, 4 skipped in 4.89s
+[2026-12-01T01:47:19.953Z] + status=1
+[2026-12-01T01:47:19.953Z] + set -e
+[2026-12-01T01:47:19.953Z] + docker cp ci-tests-3:/tmp/junit.xml junit.xml
+[2026-12-01T01:47:19.953Z] + docker rm -f ci-tests-3
+[2026-12-01T01:47:19.953Z] + exit 1
+Post stage
+[Pipeline] junit
+[2026-12-01T01:47:22.042Z] Recording test results
+[2026-12-01T01:47:22.324Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build image)
+Stage "Build image" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test image)
+Stage "Smoke test image" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to Kubernetes)
+Stage "Deploy to Kubernetes" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify deployment)
+Stage "Verify deployment" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-12-01T01:47:25.639Z] + docker image rm voyage-ci:3
+[Pipeline] echo
+[2026-12-01T01:47:27.620Z] Pipeline failed: the version in service was not changed (or was rolled back).
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
