@@ -1,0 +1,61 @@
+{
+  "rows": {
+    "users": 1340,
+    "flights": 271888,
+    "hotels": 40552
+  },
+  "trips": 135944,
+  "trips_with_hotel": 40552,
+  "contract_problems": [],
+  "price_combinations": 490,
+  "price_combinations_with_more_than_one_price": 0,
+  "median_price_by_class": {
+    "economic": 674.52,
+    "premium": 932.84,
+    "firstClass": 1190.94
+  },
+  "price_per_km_by_class": {
+    "economic": 1.37,
+    "firstClass": 2.43,
+    "premium": 1.9
+  },
+  "direction_gap_median_pct": 16.6,
+  "origins": 7,
+  "destinations": 9,
+  "hotel_booking_rate_by_destination_pct": {
+    "Aracaju (SE)": 29.7,
+    "Brasilia (DF)": 29.5,
+    "Campo Grande (MS)": 29.9,
+    "Florianopolis (SC)": 30.1,
+    "Natal (RN)": 30.0,
+    "Recife (PE)": 29.4,
+    "Rio de Janeiro (RJ)": 29.9,
+    "Salvador (BH)": 29.8,
+    "Sao Paulo (SP)": 30.3
+  },
+  "gender_signal_pct": {
+    "company": {
+      "in-sample (memorised)": 36.3,
+      "leave-one-out (honest)": 36.3
+    },
+    "age": {
+      "in-sample (memorised)": 42.0,
+      "leave-one-out (honest)": 33.9
+    },
+    "company + age": {
+      "in-sample (memorised)": 52.7,
+      "leave-one-out (honest)": 32.7
+    },
+    "first name": {
+      "in-sample (memorised)": 80.0,
+      "leave-one-out (honest)": 47.4
+    },
+    "full name": {
+      "in-sample (memorised)": 99.9,
+      "leave-one-out (honest)": 33.7
+    }
+  },
+  "gender_baseline_pct": 33.7,
+  "company_gender_chi2_p": 0.375,
+  "age_gender_anova_p": 0.619
+}

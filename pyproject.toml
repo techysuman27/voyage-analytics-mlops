@@ -1,0 +1,17 @@
+# Makes src/voyage an installable package ("pip install -e .") and configures pytest.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voyage"
+version = "0.1.0"
+description = "Voyage Analytics: shared data, training and prediction code for the travel MLOps capstone"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]   # tests import "voyage" straight from src/, no install needed
