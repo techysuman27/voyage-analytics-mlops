@@ -1,0 +1,40 @@
+{
+  "trained_at": "2026-11-30T20:43:58Z",
+  "mlflow_run_id": "5c5827e91e604ea59b4a7590a018be71",
+  "registered_model": "flight-price-regressor",
+  "registered_version": "3",
+  "chosen_model": "log_linear_route",
+  "params": {
+    "alpha": "0.001",
+    "inputs": "route, class, agency (one-hot)",
+    "target": "log(price)"
+  },
+  "features": [
+    "from",
+    "to",
+    "route",
+    "flightType",
+    "agency",
+    "distance"
+  ],
+  "test_metrics": {
+    "mae": 35.639816967191514,
+    "rmse": 43.9827161112267,
+    "r2": 0.9834654141272087,
+    "mape_pct": 3.8652257016149996
+  },
+  "fit_all_metrics": {
+    "mae": 28.498553256031236,
+    "rmse": 34.35821911533933,
+    "r2": 0.9910071424430654,
+    "mape_pct": 3.270764402898357
+  },
+  "data_sha256": "d223ef92841d871b26a6a148aaf755075a9bafc0856efe4f2051604768ecf64b",
+  "git_commit": "unknown",
+  "trusted_types": [
+    "sklearn.tree._tree.Tree",
+    "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor",
+    "voyage.regression.RateCardRegressor"
+  ],
+  "skops_file": "model.skops"
+}

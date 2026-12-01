@@ -1,0 +1,450 @@
+{
+  "routes": [
+    {
+      "from": "Aracaju (SE)",
+      "to": "Brasilia (DF)",
+      "distance": 425.98,
+      "time": 1.11
+    },
+    {
+      "from": "Aracaju (SE)",
+      "to": "Campo Grande (MS)",
+      "distance": 650.1,
+      "time": 1.69
+    },
+    {
+      "from": "Aracaju (SE)",
+      "to": "Florianopolis (SC)",
+      "distance": 808.85,
+      "time": 2.1
+    },
+    {
+      "from": "Aracaju (SE)",
+      "to": "Natal (RN)",
+      "distance": 176.33,
+      "time": 0.46
+    },
+    {
+      "from": "Aracaju (SE)",
+      "to": "Recife (PE)",
+      "distance": 555.74,
+      "time": 1.44
+    },
+    {
+      "from": "Aracaju (SE)",
+      "to": "Rio de Janeiro (RJ)",
+      "distance": 597.61,
+      "time": 1.55
+    },
+    {
+      "from": "Aracaju (SE)",
+      "to": "Salvador (BH)",
+      "distance": 830.86,
+      "time": 2.16
+    },
+    {
+      "from": "Aracaju (SE)",
+      "to": "Sao Paulo (SP)",
+      "distance": 392.76,
+      "time": 1.02
+    },
+    {
+      "from": "Brasilia (DF)",
+      "to": "Aracaju (SE)",
+      "distance": 425.98,
+      "time": 1.11
+    },
+    {
+      "from": "Brasilia (DF)",
+      "to": "Campo Grande (MS)",
+      "distance": 277.7,
+      "time": 0.72
+    },
+    {
+      "from": "Brasilia (DF)",
+      "to": "Florianopolis (SC)",
+      "distance": 637.56,
+      "time": 1.66
+    },
+    {
+      "from": "Brasilia (DF)",
+      "to": "Natal (RN)",
+      "distance": 550.69,
+      "time": 1.43
+    },
+    {
+      "from": "Brasilia (DF)",
+      "to": "Recife (PE)",
+      "distance": 242.21,
+      "time": 0.63
+    },
+    {
+      "from": "Brasilia (DF)",
+      "to": "Rio de Janeiro (RJ)",
+      "distance": 183.37,
+      "time": 0.48
+    },
+    {
+      "from": "Brasilia (DF)",
+      "to": "Salvador (BH)",
+      "distance": 676.56,
+      "time": 1.76
+    },
+    {
+      "from": "Brasilia (DF)",
+      "to": "Sao Paulo (SP)",
+      "distance": 257.81,
+      "time": 0.67
+    },
+    {
+      "from": "Campo Grande (MS)",
+      "to": "Aracaju (SE)",
+      "distance": 650.1,
+      "time": 1.69
+    },
+    {
+      "from": "Campo Grande (MS)",
+      "to": "Brasilia (DF)",
+      "distance": 277.7,
+      "time": 0.72
+    },
+    {
+      "from": "Campo Grande (MS)",
+      "to": "Florianopolis (SC)",
+      "distance": 573.81,
+      "time": 1.49
+    },
+    {
+      "from": "Campo Grande (MS)",
+      "to": "Natal (RN)",
+      "distance": 250.68,
+      "time": 0.65
+    },
+    {
+      "from": "Campo Grande (MS)",
+      "to": "Recife (PE)",
+      "distance": 535.4,
+      "time": 1.39
+    },
+    {
+      "from": "Campo Grande (MS)",
+      "to": "Rio de Janeiro (RJ)",
+      "distance": 806.48,
+      "time": 2.09
+    },
+    {
+      "from": "Campo Grande (MS)",
+      "to": "Salvador (BH)",
+      "distance": 522.34,
+      "time": 1.36
+    },
+    {
+      "from": "Campo Grande (MS)",
+      "to": "Sao Paulo (SP)",
+      "distance": 168.22,
+      "time": 0.44
+    },
+    {
+      "from": "Florianopolis (SC)",
+      "to": "Aracaju (SE)",
+      "distance": 808.85,
+      "time": 2.1
+    },
+    {
+      "from": "Florianopolis (SC)",
+      "to": "Brasilia (DF)",
+      "distance": 637.56,
+      "time": 1.66
+    },
+    {
+      "from": "Florianopolis (SC)",
+      "to": "Campo Grande (MS)",
+      "distance": 573.81,
+      "time": 1.49
+    },
+    {
+      "from": "Florianopolis (SC)",
+      "to": "Natal (RN)",
+      "distance": 709.37,
+      "time": 1.84
+    },
+    {
+      "from": "Florianopolis (SC)",
+      "to": "Recife (PE)",
+      "distance": 676.53,
+      "time": 1.76
+    },
+    {
+      "from": "Florianopolis (SC)",
+      "to": "Rio de Janeiro (RJ)",
+      "distance": 466.3,
+      "time": 1.21
+    },
+    {
+      "from": "Florianopolis (SC)",
+      "to": "Salvador (BH)",
+      "distance": 937.77,
+      "time": 2.44
+    },
+    {
+      "from": "Florianopolis (SC)",
+      "to": "Sao Paulo (SP)",
+      "distance": 562.14,
+      "time": 1.46
+    },
+    {
+      "from": "Natal (RN)",
+      "to": "Aracaju (SE)",
+      "distance": 176.33,
+      "time": 0.46
+    },
+    {
+      "from": "Natal (RN)",
+      "to": "Brasilia (DF)",
+      "distance": 550.69,
+      "time": 1.43
+    },
+    {
+      "from": "Natal (RN)",
+      "to": "Campo Grande (MS)",
+      "distance": 250.68,
+      "time": 0.65
+    },
+    {
+      "from": "Natal (RN)",
+      "to": "Florianopolis (SC)",
+      "distance": 709.37,
+      "time": 1.84
+    },
+    {
+      "from": "Natal (RN)",
+      "to": "Recife (PE)",
+      "distance": 222.67,
+      "time": 0.58
+    },
+    {
+      "from": "Natal (RN)",
+      "to": "Rio de Janeiro (RJ)",
+      "distance": 595.03,
+      "time": 1.55
+    },
+    {
+      "from": "Natal (RN)",
+      "to": "Salvador (BH)",
+      "distance": 710.57,
+      "time": 1.85
+    },
+    {
+      "from": "Natal (RN)",
+      "to": "Sao Paulo (SP)",
+      "distance": 327.55,
+      "time": 0.85
+    },
+    {
+      "from": "Recife (PE)",
+      "to": "Aracaju (SE)",
+      "distance": 555.74,
+      "time": 1.44
+    },
+    {
+      "from": "Recife (PE)",
+      "to": "Brasilia (DF)",
+      "distance": 242.21,
+      "time": 0.63
+    },
+    {
+      "from": "Recife (PE)",
+      "to": "Campo Grande (MS)",
+      "distance": 535.4,
+      "time": 1.39
+    },
+    {
+      "from": "Recife (PE)",
+      "to": "Florianopolis (SC)",
+      "distance": 676.53,
+      "time": 1.76
+    },
+    {
+      "from": "Recife (PE)",
+      "to": "Natal (RN)",
+      "distance": 222.67,
+      "time": 0.58
+    },
+    {
+      "from": "Recife (PE)",
+      "to": "Rio de Janeiro (RJ)",
+      "distance": 885.57,
+      "time": 2.3
+    },
+    {
+      "from": "Recife (PE)",
+      "to": "Salvador (BH)",
+      "distance": 788.55,
+      "time": 2.05
+    },
+    {
+      "from": "Recife (PE)",
+      "to": "Sao Paulo (SP)",
+      "distance": 486.52,
+      "time": 1.26
+    },
+    {
+      "from": "Rio de Janeiro (RJ)",
+      "to": "Aracaju (SE)",
+      "distance": 597.61,
+      "time": 1.55
+    },
+    {
+      "from": "Rio de Janeiro (RJ)",
+      "to": "Brasilia (DF)",
+      "distance": 183.37,
+      "time": 0.48
+    },
+    {
+      "from": "Rio de Janeiro (RJ)",
+      "to": "Campo Grande (MS)",
+      "distance": 806.48,
+      "time": 2.09
+    },
+    {
+      "from": "Rio de Janeiro (RJ)",
+      "to": "Florianopolis (SC)",
+      "distance": 466.3,
+      "time": 1.21
+    },
+    {
+      "from": "Rio de Janeiro (RJ)",
+      "to": "Natal (RN)",
+      "distance": 595.03,
+      "time": 1.55
+    },
+    {
+      "from": "Rio de Janeiro (RJ)",
+      "to": "Recife (PE)",
+      "distance": 885.57,
+      "time": 2.3
+    },
+    {
+      "from": "Rio de Janeiro (RJ)",
+      "to": "Sao Paulo (SP)",
+      "distance": 331.89,
+      "time": 0.86
+    },
+    {
+      "from": "Salvador (BH)",
+      "to": "Aracaju (SE)",
+      "distance": 830.86,
+      "time": 2.16
+    },
+    {
+      "from": "Salvador (BH)",
+      "to": "Brasilia (DF)",
+      "distance": 676.56,
+      "time": 1.76
+    },
+    {
+      "from": "Salvador (BH)",
+      "to": "Campo Grande (MS)",
+      "distance": 522.34,
+      "time": 1.36
+    },
+    {
+      "from": "Salvador (BH)",
+      "to": "Florianopolis (SC)",
+      "distance": 937.77,
+      "time": 2.44
+    },
+    {
+      "from": "Salvador (BH)",
+      "to": "Natal (RN)",
+      "distance": 710.57,
+      "time": 1.85
+    },
+    {
+      "from": "Salvador (BH)",
+      "to": "Recife (PE)",
+      "distance": 788.55,
+      "time": 2.05
+    },
+    {
+      "from": "Salvador (BH)",
+      "to": "Sao Paulo (SP)",
+      "distance": 401.66,
+      "time": 1.04
+    },
+    {
+      "from": "Sao Paulo (SP)",
+      "to": "Aracaju (SE)",
+      "distance": 392.76,
+      "time": 1.02
+    },
+    {
+      "from": "Sao Paulo (SP)",
+      "to": "Brasilia (DF)",
+      "distance": 257.81,
+      "time": 0.67
+    },
+    {
+      "from": "Sao Paulo (SP)",
+      "to": "Campo Grande (MS)",
+      "distance": 168.22,
+      "time": 0.44
+    },
+    {
+      "from": "Sao Paulo (SP)",
+      "to": "Florianopolis (SC)",
+      "distance": 562.14,
+      "time": 1.46
+    },
+    {
+      "from": "Sao Paulo (SP)",
+      "to": "Natal (RN)",
+      "distance": 327.55,
+      "time": 0.85
+    },
+    {
+      "from": "Sao Paulo (SP)",
+      "to": "Recife (PE)",
+      "distance": 486.52,
+      "time": 1.26
+    },
+    {
+      "from": "Sao Paulo (SP)",
+      "to": "Rio de Janeiro (RJ)",
+      "distance": 331.89,
+      "time": 0.86
+    },
+    {
+      "from": "Sao Paulo (SP)",
+      "to": "Salvador (BH)",
+      "distance": 401.66,
+      "time": 1.04
+    }
+  ],
+  "agency_classes": {
+    "CloudFy": [
+      "economic",
+      "firstClass",
+      "premium"
+    ],
+    "FlyingDrops": [
+      "firstClass"
+    ],
+    "Rainbow": [
+      "economic",
+      "firstClass",
+      "premium"
+    ]
+  },
+  "cities": [
+    "Aracaju (SE)",
+    "Brasilia (DF)",
+    "Campo Grande (MS)",
+    "Florianopolis (SC)",
+    "Natal (RN)",
+    "Recife (PE)",
+    "Rio de Janeiro (RJ)",
+    "Salvador (BH)",
+    "Sao Paulo (SP)"
+  ]
+}

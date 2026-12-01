@@ -1,0 +1,48 @@
+{
+  "airflow_run_id": "manual__20261201T022517",
+  "logical_date": "None",
+  "params": {
+    "force": true,
+    "only": [
+      "rate_card"
+    ]
+  },
+  "data": {
+    "data_sha256": "d223ef92841d871b26a6a148aaf755075a9bafc0856efe4f2051604768ecf64b",
+    "champion_version": "3",
+    "champion_data_sha256": "d223ef92841d871b26a6a148aaf755075a9bafc0856efe4f2051604768ecf64b",
+    "changed": false
+  },
+  "data_contract": {
+    "users": 1340,
+    "flights": 271888,
+    "hotels": 40552,
+    "combinations": 490
+  },
+  "training": {
+    "run_id": "6b38952458694e64b90c1dedfc9a036d",
+    "chosen_model": "rate_card",
+    "test_metrics": {
+      "mae": 183.54040110677548,
+      "rmse": 224.32334677933716,
+      "r2": 0.5698913439546838,
+      "mape_pct": 22.04201630719852
+    },
+    "best_baseline": "rate_card",
+    "best_baseline_test_rmse": 224.32334677933716,
+    "data_sha256": "d223ef92841d871b26a6a148aaf755075a9bafc0856efe4f2051604768ecf64b"
+  },
+  "quality_gate": {
+    "passed": false,
+    "reasons": [
+      "FAIL: RMSE 224.32 vs best baseline 224.32 (must be \u2264 112.16)",
+      "FAIL: RMSE 224.32 vs champion 43.98 (must be \u2264 46.18)"
+    ],
+    "champion_version": "3"
+  },
+  "outcome": {
+    "decision": "rejected",
+    "version": "4",
+    "champion_version": "3"
+  }
+}

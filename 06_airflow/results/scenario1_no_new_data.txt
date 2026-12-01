@@ -1,0 +1,12 @@
+﻿Triggering flight_price_retraining  run_id=manual__20261201T023549  conf={"force":false}
+Run finished: success after 11 s
+check_new_data       success
+should_train         success
+validate_data        skipped
+read_options         skipped
+train_and_evaluate   skipped
+quality_gate         skipped
+choose_path          skipped
+promote              skipped
+keep_champion        skipped
+write_report         skipped

@@ -1,0 +1,50 @@
+# Airflow for the Voyage retraining pipeline (Phase 8).
+#
+#   docker compose -f 06_airflow/compose.yml up -d --build     build + start (UI: http://localhost:8081)
+#   docker compose -f 06_airflow/compose.yml ps                 status
+#   docker compose -f 06_airflow/compose.yml down               stop (the metadata volume is kept)
+#
+# ONE container running `airflow standalone`: the scheduler, the DAG processor, the triggerer and
+# the web/API server in a single process group, with a SQLite metadata database.
+#   Why: this PC gives Docker 3.7 GB in total. The official production layout (Postgres, Redis,
+#   Celery workers, 6+ containers) needs ~4 GB on its own.
+#   Trade-off: one task at a time and no high availability: fine for a weekly pipeline on a
+#   laptop; on a server you would use the production layout.
+#
+# The MLflow server runs on Windows (setup/start_mlflow.ps1); containers reach the PC as
+# host.docker.internal. Start it before triggering the DAG.
+name: voyage-airflow
+
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: 06_airflow/Dockerfile
+    image: voyage-airflow:3.3.2
+    container_name: voyage-airflow
+    command: standalone
+    ports:
+      - "127.0.0.1:8081:8080"     # UI only reachable from this PC (8080 is taken by the Kubernetes Service)
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      # Local demo only: everyone who can reach the UI (= only this PC, see ports) is an admin,
+      # so no password file is needed. Never like this on a shared server.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: "utc"
+      MLFLOW_TRACKING_URI: "http://host.docker.internal:5000"
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      VOYAGE_RAW_DIR: /opt/voyage/data/raw
+      VOYAGE_MODEL_DIR: /opt/voyage/models/flight_price
+      VOYAGE_RESULTS_DIR: /opt/voyage/airflow_results
+    volumes:
+      - ./dags:/opt/airflow/dags                    # the DAG file (edit on Windows, Airflow sees it)
+      - ../data/raw:/opt/voyage/data/raw:ro         # the travel data, read-only
+      - ../models:/opt/voyage/models                # the pipeline exports the champion here
+      - ./results:/opt/voyage/airflow_results       # one JSON report per pipeline run
+      - airflow-home:/opt/airflow                   # metadata DB (SQLite) and logs survive restarts
+    mem_limit: 2g
+    restart: "no"
+
+volumes:
+  airflow-home:

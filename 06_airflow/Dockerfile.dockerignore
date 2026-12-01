@@ -1,0 +1,6 @@
+# Build-context filter for 06_airflow/Dockerfile: only what the image needs.
+*
+!setup/requirements-lock.txt
+!pyproject.toml
+!src/
+**/__pycache__
