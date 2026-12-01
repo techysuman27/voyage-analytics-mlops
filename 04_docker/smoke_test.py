@@ -85,6 +85,16 @@ def main() -> None:
                                          f"{got.json().get('error', '')[:60]}")
     check(s.get(args.base + "/no-such-page", timeout=5).status_code == 404, "unknown path → 404")
 
+    # 4b. gender-label endpoint (Phase 10), if this build includes it
+    g = s.post(args.base + "/api/v1/users/gender/predict", json={"name": "Robert Jones"}, timeout=10)
+    if g.status_code != 404:
+        body = g.json()
+        check(g.status_code == 200 and body.get("label") in {"female", "male", "none"}
+              and abs(sum(body.get("probabilities", {}).values()) - 1) < 0.01,
+              f"gender label for 'Robert': {body.get('label')} {body.get('probabilities')}")
+        bad = s.post(args.base + "/api/v1/users/gender/predict", json={"name": "123"}, timeout=5)
+        check(bad.status_code == 400, f"gender bad request → {bad.status_code} (expected 400)")
+
     # 5. parity with the local model on all 490 combinations
     if args.parity:
         sys.path.insert(0, str(ROOT / "src"))

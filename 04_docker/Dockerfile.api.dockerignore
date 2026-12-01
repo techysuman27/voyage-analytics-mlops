@@ -9,4 +9,5 @@
 !03_flask_api/voyage_api.py
 !03_flask_api/serve.py
 !models/flight_price/
+!models/gender_classifier/
 **/__pycache__

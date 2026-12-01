@@ -108,3 +108,50 @@ def test_missing_model_means_not_ready_instead_of_a_crash(tmp_path):
     r = c.get("/health/ready")
     assert r.status_code == 503 and "model not loaded" in r.get_json()["error"]   # ...but not ready
     assert post(c, GOOD).status_code == 503
+
+
+# ---------------------------------------------------------------- gender-label endpoint (Phase 10)
+GENDER_DIR = ROOT / "models" / "gender_classifier"
+needs_gender = pytest.mark.skipif(not (GENDER_DIR / "model.skops").exists(), reason="no gender model exported")
+
+
+def gpost(client, body):
+    return client.post("/api/v1/users/gender/predict", json=body)
+
+
+@needs_gender
+def test_gender_label_has_probabilities_and_a_confidence_flag(client):
+    body = gpost(client, {"name": "Maria Silva"}).get_json()
+    assert body["label"] in {"female", "male", "none"}
+    assert abs(sum(body["probabilities"].values()) - 1) < 0.01
+    assert isinstance(body["confident"], bool) and body["first_name_used"] == "maria"
+    assert "aggregate" in body["note"] and body["model"]["name"] == "gender-classifier"
+
+
+@needs_gender
+def test_gender_batch(client):
+    body = gpost(client, [{"name": "John Smith"}, {"name": "Anna Lee"}]).get_json()
+    assert len(body["predictions"]) == 2
+
+
+@needs_gender
+@pytest.mark.parametrize("body, message", [
+    ({"name": ""}, "non-empty"), ({"name": 42}, "non-empty text"), ({"name": "12345"}, "letters"),
+    ({"name": "x" * 101}, "longer than 100"), ({"nome": "Ana"}, "with a 'name'"),
+])
+def test_gender_bad_requests(client, body, message):
+    r = gpost(client, body)
+    assert r.status_code == 400 and message in r.get_json()["error"]
+
+
+@needs_gender
+def test_model_info_and_readiness_mention_the_gender_model(client):
+    assert client.get("/api/v1/model-info").get_json()["gender_classifier"]["limitations"]
+    assert client.get("/health/ready").get_json()["gender_model_version"]
+
+
+def test_without_gender_model_prices_still_work(tmp_path):
+    c = create_app(MODEL_DIR, gender_model_dir=tmp_path).test_client()
+    assert c.get("/health/ready").status_code == 200               # still ready for prices
+    assert gpost(c, {"name": "Ana Lima"}).status_code == 503        # only this endpoint is unavailable
+    assert post(c, GOOD).status_code == 200

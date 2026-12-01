@@ -1,0 +1,188 @@
+{
+  "run_id": "9dab153844aa407eab93d6f71c0bd5d8",
+  "registered_version": "2",
+  "gate_passed": true,
+  "gate_reasons": [
+    "PASS: macro F1 0.519 vs best baseline 0.331 (must be \u2265 0.431)",
+    "PASS: macro F1 0.519 vs champion 0.519 (must be \u2265 0.499)"
+  ],
+  "chosen_model": "name_logistic",
+  "params": {
+    "inputs": "first-name letters 2-4",
+    "C": 1.0
+  },
+  "test_metrics": {
+    "accuracy": 0.5298507462686567,
+    "macro_f1": 0.5193885994008651,
+    "balanced_accuracy": 0.528030303030303
+  },
+  "test_per_class": {
+    "female": {
+      "precision": 0.6341463414634146,
+      "recall": 0.5777777777777777,
+      "f1": 0.6046511627906976,
+      "support": 90
+    },
+    "male": {
+      "precision": 0.5855855855855856,
+      "recall": 0.7222222222222222,
+      "f1": 0.6467661691542289,
+      "support": 90
+    },
+    "none": {
+      "precision": 0.3333333333333333,
+      "recall": 0.2840909090909091,
+      "f1": 0.3067484662576687,
+      "support": 88
+    }
+  },
+  "test_confusion": [
+    [
+      52,
+      9,
+      29
+    ],
+    [
+      4,
+      65,
+      21
+    ],
+    [
+      26,
+      37,
+      25
+    ]
+  ],
+  "baselines_test": {
+    "majority": {
+      "accuracy": 0.3358208955223881,
+      "macro_f1": 0.1675977653631285,
+      "balanced_accuracy": 0.3333333333333333
+    },
+    "random_by_share": {
+      "accuracy": 0.332089552238806,
+      "macro_f1": 0.3312175633141983,
+      "balanced_accuracy": 0.3317340067340067
+    }
+  },
+  "confidence_threshold": 0.62,
+  "test_coverage_at_threshold": 0.1865671641791045,
+  "test_accuracy_at_threshold": 0.7,
+  "why_none_caps_accuracy": {
+    "binary_acc": 0.8944444444444445,
+    "binary_baseline": 0.5022222222222222,
+    "three_class_acc": 0.5233208955223879,
+    "majority_acc": 0.3376865671641791
+  },
+  "top_letter_pieces": {
+    "female": [
+      [
+        "a\u00b7",
+        2.94
+      ],
+      [
+        "e\u00b7",
+        1.37
+      ],
+      [
+        "ia\u00b7",
+        0.8
+      ],
+      [
+        "ee",
+        0.8
+      ],
+      [
+        "sa",
+        0.75
+      ],
+      [
+        "ma\u00b7",
+        0.73
+      ],
+      [
+        "\u00b7el",
+        0.71
+      ],
+      [
+        "mary",
+        0.71
+      ]
+    ],
+    "male": [
+      [
+        "d\u00b7",
+        0.98
+      ],
+      [
+        "t\u00b7",
+        0.8
+      ],
+      [
+        "n\u00b7",
+        0.76
+      ],
+      [
+        "al",
+        0.73
+      ],
+      [
+        "\u00b7w",
+        0.69
+      ],
+      [
+        "in\u00b7",
+        0.68
+      ],
+      [
+        "o\u00b7",
+        0.66
+      ],
+      [
+        "\u00b7cl",
+        0.65
+      ]
+    ],
+    "none": [
+      [
+        "ac",
+        0.51
+      ],
+      [
+        "\u00b7t",
+        0.47
+      ],
+      [
+        "bri",
+        0.43
+      ],
+      [
+        "erin",
+        0.43
+      ],
+      [
+        "heri",
+        0.43
+      ],
+      [
+        "eri",
+        0.42
+      ],
+      [
+        "eli",
+        0.41
+      ],
+      [
+        "rac",
+        0.39
+      ]
+    ]
+  },
+  "limitations": [
+    "The label 'none' is not documented in the data; it is a data category, not anyone's identity.",
+    "Only the first name carries signal; company and age don't (Phase 3 tests).",
+    "'none' users share first names with everyone else, so 'none' is hard to predict.",
+    "Synthetic data: the model describes this dataset, not real people.",
+    "Inferring gender from a name can be wrong and sensitive: use only for aggregate analysis, never to make decisions about an individual."
+  ]
+}

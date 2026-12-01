@@ -1,0 +1,32 @@
+{
+  "registered_model": "gender-classifier",
+  "registered_version": "2",
+  "mlflow_run_id": "9dab153844aa407eab93d6f71c0bd5d8",
+  "trained_at": "2026-12-01T04:20:38Z",
+  "chosen_model": "name_logistic",
+  "inputs": [
+    "first name (from the full name)"
+  ],
+  "classes": [
+    "female",
+    "male",
+    "none"
+  ],
+  "confidence_threshold": 0.62,
+  "test_metrics": {
+    "accuracy": 0.5298507462686567,
+    "macro_f1": 0.5193885994008651,
+    "balanced_accuracy": 0.528030303030303
+  },
+  "test_coverage_at_threshold": 0.1865671641791045,
+  "test_accuracy_at_threshold": 0.7,
+  "limitations": [
+    "The label 'none' is not documented in the data; it is a data category, not anyone's identity.",
+    "Only the first name carries signal; company and age don't (Phase 3 tests).",
+    "'none' users share first names with everyone else, so 'none' is hard to predict.",
+    "Synthetic data: the model describes this dataset, not real people.",
+    "Inferring gender from a name can be wrong and sensitive: use only for aggregate analysis, never to make decisions about an individual."
+  ],
+  "skops_file": "model.skops",
+  "trusted_types": []
+}

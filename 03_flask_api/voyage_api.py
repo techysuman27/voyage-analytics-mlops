@@ -37,6 +37,7 @@ import time
 import uuid
 from pathlib import Path
 
+import numpy as np
 from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
@@ -45,7 +46,7 @@ if str(ROOT / "src") not in sys.path:          # local runs; in Docker the packa
     sys.path.insert(0, str(ROOT / "src"))
 from voyage import features  # noqa: E402
 
-API_VERSION = "1.1.0"   # 1.1.0 (Phase 7): every response says which copy served it (X-Served-By)
+API_VERSION = "1.2.0"   # 1.1.0 (Phase 7): X-Served-By header; 1.2.0 (Phase 10): gender-label endpoint
 HOSTNAME = socket.gethostname()   # in Kubernetes this is the pod's name
 MAX_BATCH = 100
 REQUIRED = ["from", "to", "flightType", "agency"]
@@ -109,11 +110,56 @@ class FlightPriceService:
                 "features": c["features"], "data_sha256": c["data_sha256"]}
 
 
+class GenderLabelService:
+    """Loads the exported gender-label classifier (Phase 10). Optional: if it is missing, only its
+    endpoint answers 503; the flight-price service is unaffected."""
+
+    def __init__(self, model_dir: Path):
+        import skops.io as sio
+        from voyage import classification
+        self.cls = classification
+        self.card = json.loads((Path(model_dir) / "model_card.json").read_text(encoding="utf-8"))
+        self.model = sio.load(Path(model_dir) / self.card["skops_file"], trusted=self.card["trusted_types"])
+        self.threshold = float(self.card["confidence_threshold"])
+
+    @staticmethod
+    def check(item) -> tuple[str | None, str | None]:
+        if not isinstance(item, dict) or "name" not in item:
+            return None, "each item must be a JSON object with a 'name'"
+        name = item["name"]
+        if not isinstance(name, str) or not name.strip():
+            return None, "'name' must be non-empty text"
+        if len(name) > 100:
+            return None, "'name' is longer than 100 characters"
+        if not any(ch.isalpha() for ch in name):
+            return None, "'name' must contain letters"
+        return name, None
+
+    def predict(self, names: list[str]) -> list[dict]:
+        X = self.cls.prepare([{"name": n} for n in names])
+        proba = self.model.predict_proba(X)
+        out = []
+        for first, p in zip(X["first_name"], proba):
+            top = int(np.argmax(p))
+            out.append({"label": str(self.model.classes_[top]),
+                        "probabilities": {str(c): round(float(v), 3) for c, v in zip(self.model.classes_, p)},
+                        "confident": bool(p[top] >= self.threshold),
+                        "first_name_used": first})
+        return out
+
+
 # ---------------------------------------------------------------------------- the app
-def create_app(model_dir: str | Path | None = None) -> Flask:
+def create_app(model_dir: str | Path | None = None, gender_model_dir: str | Path | None = None) -> Flask:
     app = Flask("voyage_api")
     app.json.sort_keys = False
     model_dir = Path(model_dir or os.environ.get("MODEL_DIR", ROOT / "models" / "flight_price"))
+    gender_dir = Path(gender_model_dir or os.environ.get("GENDER_MODEL_DIR", ROOT / "models" / "gender_classifier"))
+    try:
+        app.config["GENDER"] = GenderLabelService(gender_dir)
+        log.info(json.dumps({"event": "gender_model_loaded", "version": app.config["GENDER"].card["registered_version"]}))
+    except Exception as e:  # noqa: BLE001 - optional model
+        app.config["GENDER"] = None
+        log.warning(json.dumps({"event": "gender_model_not_loaded", "error": f"{type(e).__name__}: {e}"}))
 
     try:
         t0 = time.perf_counter()
@@ -161,7 +207,8 @@ def create_app(model_dir: str | Path | None = None) -> Flask:
                         "endpoints": {"GET /health/live": "process is up", "GET /health/ready": "model loaded",
                                       "GET /api/v1/model-info": "model in service",
                                       "GET /api/v1/catalog": "valid cities, routes, agency classes",
-                                      "POST /api/v1/flights/predict": "flight price (object or list of objects)"}})
+                                      "POST /api/v1/flights/predict": "flight price (object or list of objects)",
+                                      "POST /api/v1/users/gender/predict": "gender label from a name (see limitations)"}})
 
     @app.get("/health/live")
     def live():
@@ -171,14 +218,52 @@ def create_app(model_dir: str | Path | None = None) -> Flask:
     def ready():
         if app.config["SERVICE"] is None:
             return error(503, "model not loaded", detail=app.config["LOAD_ERROR"])
+        gender = app.config["GENDER"]
         return jsonify({"status": "ready", "model_version": app.config["SERVICE"].card["registered_version"],
+                        "gender_model_version": gender.card["registered_version"] if gender else None,
                         "api_version": API_VERSION, "served_by": HOSTNAME})
 
     @app.get("/api/v1/model-info")
     def model_info():
         if app.config["SERVICE"] is None:
             return error(503, "model not loaded")
-        return jsonify(app.config["SERVICE"].info())
+        info = app.config["SERVICE"].info()
+        gender = app.config["GENDER"]
+        if gender:
+            c = gender.card
+            info["gender_classifier"] = {
+                "name": c["registered_model"], "version": c["registered_version"], "type": c["chosen_model"],
+                "test_metrics": {k: round(v, 4) for k, v in c["test_metrics"].items()},
+                "confidence_threshold": c["confidence_threshold"], "limitations": c["limitations"]}
+        return jsonify(info)
+
+    @app.post("/api/v1/users/gender/predict")
+    def predict_gender():
+        """Gender LABEL from a name. Never logged (the request log has no body). See limitations."""
+        svc = app.config["GENDER"]
+        if svc is None:
+            return error(503, "gender model not loaded")
+        body = request.get_json(silent=True)
+        if body is None:
+            return error(400, "body must be JSON (Content-Type: application/json)")
+        items = body if isinstance(body, list) else [body]
+        if not items:
+            return error(400, "empty list")
+        if len(items) > MAX_BATCH:
+            return error(400, f"at most {MAX_BATCH} names per request")
+        names = []
+        for i, item in enumerate(items):
+            name, msg = svc.check(item)
+            if msg:
+                return error(400, msg if len(items) == 1 else f"item {i}: {msg}")
+            names.append(name)
+        results = svc.predict(names)
+        model = {"name": svc.card["registered_model"], "version": svc.card["registered_version"],
+                 "confidence_threshold": svc.threshold}
+        note = ("Predicts the data's gender LABEL from the first name only. 'none' is an undocumented "
+                "category. Test accuracy about 53% (3 labels); use for aggregate analysis only.")
+        payload = results[0] if not isinstance(body, list) else {"predictions": results}
+        return jsonify({**payload, "model": model, "note": note, "request_id": g.request_id})
 
     @app.get("/api/v1/catalog")
     def catalog():
