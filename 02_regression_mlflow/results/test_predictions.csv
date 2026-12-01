@@ -1,0 +1,99 @@
+from,to,flightType,agency,distance,n,actual,predicted
+Aracaju (SE),Brasilia (DF),economic,CloudFy,425.98,681,472.72,530.68
+Aracaju (SE),Campo Grande (MS),firstClass,CloudFy,650.1,778,1389.37,1352.46
+Aracaju (SE),Campo Grande (MS),firstClass,Rainbow,650.1,763,1387.89,1350.4
+Aracaju (SE),Florianopolis (SC),economic,Rainbow,808.85,1259,852.18,843.77
+Aracaju (SE),Florianopolis (SC),firstClass,Rainbow,808.85,1209,1582.41,1497.64
+Aracaju (SE),Florianopolis (SC),premium,CloudFy,808.85,1199,1174.97,1174.4
+Aracaju (SE),Recife (PE),firstClass,CloudFy,555.74,725,1124.11,1093.71
+Aracaju (SE),Recife (PE),premium,CloudFy,555.74,672,835.21,856.34
+Aracaju (SE),Rio de Janeiro (RJ),firstClass,Rainbow,597.61,417,1189.86,1228.68
+Aracaju (SE),Sao Paulo (SP),premium,Rainbow,392.76,535,588.14,594.46
+Brasilia (DF),Aracaju (SE),economic,CloudFy,425.98,681,654.88,707.77
+Brasilia (DF),Campo Grande (MS),economic,CloudFy,277.7,664,583.6,605.99
+Brasilia (DF),Campo Grande (MS),premium,CloudFy,277.7,611,831.7,842.16
+Brasilia (DF),Florianopolis (SC),economic,CloudFy,637.56,1128,884.94,890.28
+Brasilia (DF),Florianopolis (SC),firstClass,CloudFy,637.56,1116,1487.52,1580.19
+Brasilia (DF),Florianopolis (SC),firstClass,FlyingDrops,637.56,1109,1569.65,1584.73
+Brasilia (DF),Florianopolis (SC),premium,CloudFy,637.56,1104,1189.32,1237.25
+Brasilia (DF),Florianopolis (SC),premium,Rainbow,637.56,1132,1222.24,1235.36
+Brasilia (DF),Natal (RN),economic,CloudFy,550.69,407,791.66,804.3
+Brasilia (DF),Natal (RN),economic,Rainbow,550.69,430,726.19,803.07
+Brasilia (DF),Natal (RN),firstClass,CloudFy,550.69,434,1313.76,1427.57
+Brasilia (DF),Natal (RN),premium,CloudFy,550.69,406,1067.3,1117.75
+Brasilia (DF),Recife (PE),economic,CloudFy,242.21,528,432.1,414.15
+Brasilia (DF),Recife (PE),firstClass,CloudFy,242.21,591,804.24,735.09
+Brasilia (DF),Recife (PE),premium,Rainbow,242.21,522,559.13,574.68
+Brasilia (DF),Rio de Janeiro (RJ),firstClass,CloudFy,183.37,275,649.64,589.35
+Brasilia (DF),Salvador (BH),firstClass,FlyingDrops,676.56,299,1724.49,1686.29
+Brasilia (DF),Salvador (BH),premium,Rainbow,676.56,295,1268.97,1314.53
+Campo Grande (MS),Aracaju (SE),premium,CloudFy,650.1,736,1215.45,1199.7
+Campo Grande (MS),Brasilia (DF),premium,CloudFy,277.7,611,661.32,700.48
+Campo Grande (MS),Florianopolis (SC),economic,CloudFy,573.81,1095,808.63,763.34
+Campo Grande (MS),Florianopolis (SC),premium,CloudFy,573.81,1209,1031.59,1060.83
+Campo Grande (MS),Rio de Janeiro (RJ),economic,Rainbow,806.48,348,946.55,948.03
+Campo Grande (MS),Rio de Janeiro (RJ),premium,Rainbow,806.48,345,1328.88,1317.5
+Campo Grande (MS),Salvador (BH),economic,CloudFy,522.34,340,621.36,612.46
+Campo Grande (MS),Salvador (BH),economic,Rainbow,522.34,332,615.26,611.53
+Florianopolis (SC),Aracaju (SE),premium,CloudFy,808.85,1199,1149.53,1204.31
+Florianopolis (SC),Brasilia (DF),premium,Rainbow,637.56,1132,814.55,853.86
+Florianopolis (SC),Natal (RN),firstClass,Rainbow,709.37,989,1385.49,1352.59
+Florianopolis (SC),Natal (RN),premium,Rainbow,709.37,980,1114.55,1059.04
+Florianopolis (SC),Rio de Janeiro (RJ),economic,Rainbow,466.3,859,317.08,327.6
+Florianopolis (SC),Rio de Janeiro (RJ),premium,Rainbow,466.3,812,481.42,455.27
+Florianopolis (SC),Salvador (BH),economic,Rainbow,937.77,814,915.02,935.93
+Florianopolis (SC),Sao Paulo (SP),firstClass,FlyingDrops,562.14,984,762.89,734.66
+Natal (RN),Aracaju (SE),premium,CloudFy,176.33,580,451.41,467.74
+Natal (RN),Brasilia (DF),economic,CloudFy,550.69,407,697.51,687.14
+Natal (RN),Rio de Janeiro (RJ),firstClass,FlyingDrops,595.03,144,1375.48,1368.43
+Natal (RN),Rio de Janeiro (RJ),premium,Rainbow,595.03,126,1100.85,1066.75
+Natal (RN),Salvador (BH),premium,CloudFy,710.57,131,1289.31,1325.14
+Natal (RN),Salvador (BH),premium,Rainbow,710.57,133,1315.97,1323.12
+Natal (RN),Sao Paulo (SP),firstClass,CloudFy,327.55,271,1020.42,1109.22
+Recife (PE),Brasilia (DF),firstClass,FlyingDrops,242.21,508,697.22,743.76
+Recife (PE),Campo Grande (MS),firstClass,Rainbow,535.4,632,1069.12,1050.58
+Recife (PE),Florianopolis (SC),firstClass,FlyingDrops,676.53,1095,1434.38,1378.89
+Recife (PE),Natal (RN),firstClass,CloudFy,222.67,367,669.83,592.26
+Recife (PE),Natal (RN),firstClass,FlyingDrops,222.67,411,633.71,593.96
+Recife (PE),Natal (RN),firstClass,Rainbow,222.67,439,628.96,591.36
+Recife (PE),Natal (RN),premium,Rainbow,222.67,424,488.73,463.02
+Recife (PE),Rio de Janeiro (RJ),economic,Rainbow,885.57,283,908.93,931.42
+Recife (PE),Rio de Janeiro (RJ),firstClass,CloudFy,885.57,256,1612.39,1655.73
+Recife (PE),Salvador (BH),economic,CloudFy,788.55,279,842.11,870.37
+Recife (PE),Sao Paulo (SP),economic,CloudFy,486.52,420,513.06,519.94
+Recife (PE),Sao Paulo (SP),premium,Rainbow,486.52,426,670.13,721.47
+Rio de Janeiro (RJ),Aracaju (SE),firstClass,CloudFy,597.61,391,1446.4,1378.9
+Rio de Janeiro (RJ),Aracaju (SE),firstClass,Rainbow,597.61,417,1386.46,1376.8
+Rio de Janeiro (RJ),Florianopolis (SC),firstClass,FlyingDrops,466.3,811,961.99,911.74
+Rio de Janeiro (RJ),Natal (RN),economic,CloudFy,595.03,128,677.1,694.27
+Rio de Janeiro (RJ),Recife (PE),premium,CloudFy,885.57,289,1333.52,1304.26
+Rio de Janeiro (RJ),Sao Paulo (SP),economic,CloudFy,331.89,162,446.75,431.8
+Rio de Janeiro (RJ),Sao Paulo (SP),firstClass,FlyingDrops,331.89,139,753.78,768.62
+Salvador (BH),Aracaju (SE),premium,CloudFy,830.86,413,1209.04,1190.36
+Salvador (BH),Brasilia (DF),economic,Rainbow,676.56,291,609.83,581.42
+Salvador (BH),Brasilia (DF),premium,CloudFy,676.56,278,836.89,809.25
+Salvador (BH),Brasilia (DF),premium,Rainbow,676.56,295,882.86,808.02
+Salvador (BH),Campo Grande (MS),firstClass,Rainbow,522.34,352,961.85,926.96
+Salvador (BH),Florianopolis (SC),economic,Rainbow,937.77,814,899.6,937.41
+Salvador (BH),Recife (PE),economic,CloudFy,788.55,279,767.27,746.57
+Salvador (BH),Recife (PE),firstClass,CloudFy,788.55,291,1440.02,1325.12
+Salvador (BH),Recife (PE),firstClass,Rainbow,788.55,266,1440.25,1323.09
+Salvador (BH),Recife (PE),premium,Rainbow,788.55,290,1103.23,1035.95
+Salvador (BH),Sao Paulo (SP),economic,CloudFy,401.66,157,358.62,376.65
+Salvador (BH),Sao Paulo (SP),economic,Rainbow,401.66,144,381.39,376.07
+Salvador (BH),Sao Paulo (SP),firstClass,CloudFy,401.66,108,590.98,668.53
+Salvador (BH),Sao Paulo (SP),firstClass,FlyingDrops,401.66,142,676.46,670.44
+Salvador (BH),Sao Paulo (SP),firstClass,Rainbow,401.66,152,667.0,667.51
+Sao Paulo (SP),Aracaju (SE),economic,CloudFy,392.76,549,722.74,671.12
+Sao Paulo (SP),Brasilia (DF),economic,Rainbow,257.81,408,393.84,421.7
+Sao Paulo (SP),Campo Grande (MS),firstClass,Rainbow,168.22,506,595.09,600.07
+Sao Paulo (SP),Natal (RN),economic,CloudFy,327.55,247,488.57,524.98
+Sao Paulo (SP),Natal (RN),premium,CloudFy,327.55,265,719.91,729.57
+Sao Paulo (SP),Recife (PE),economic,CloudFy,486.52,420,829.91,844.18
+Sao Paulo (SP),Recife (PE),firstClass,Rainbow,486.52,411,1573.5,1496.08
+Sao Paulo (SP),Recife (PE),premium,Rainbow,486.52,426,1145.72,1171.39
+Sao Paulo (SP),Rio de Janeiro (RJ),firstClass,Rainbow,331.89,129,1016.89,1074.56
+Sao Paulo (SP),Rio de Janeiro (RJ),premium,CloudFy,331.89,148,846.03,842.64
+Sao Paulo (SP),Salvador (BH),economic,CloudFy,401.66,157,793.27,800.46
+Sao Paulo (SP),Salvador (BH),economic,Rainbow,401.66,144,743.6,799.24
+Sao Paulo (SP),Salvador (BH),firstClass,CloudFy,401.66,108,1306.8,1420.77

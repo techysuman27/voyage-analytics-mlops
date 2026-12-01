@@ -1,0 +1,69 @@
+{
+  "trained_at": "2026-11-30T19:16:08Z",
+  "mlflow_run_id": "8ccccb9b699747d88688a82449b61d5e",
+  "registered_model": "flight-price-regressor",
+  "registered_version": "2",
+  "quality_gate_passed": true,
+  "gate_reasons": [
+    "PASS: RMSE 43.98 vs best baseline 224.32 (must be \u2264 112.16)",
+    "PASS: RMSE 43.98 vs champion 43.98 (must be \u2264 46.18)"
+  ],
+  "previous_champion_version": "1",
+  "chosen_model": "log_linear_route",
+  "params": {
+    "alpha": 0.001,
+    "inputs": "route, class, agency (one-hot)",
+    "target": "log(price)"
+  },
+  "features": [
+    "from",
+    "to",
+    "route",
+    "flightType",
+    "agency",
+    "distance"
+  ],
+  "test_metrics": {
+    "mae": 35.639816967191514,
+    "rmse": 43.982716111226694,
+    "r2": 0.9834654141272087,
+    "mape_pct": 3.8652257016149996
+  },
+  "fit_all_metrics": {
+    "mae": 28.498553256031236,
+    "rmse": 34.358219115339324,
+    "r2": 0.9910071424430654,
+    "mape_pct": 3.270764402898357
+  },
+  "baselines_test": {
+    "mean_price": {
+      "mae": 292.0098840963948,
+      "rmse": 342.34299608483104,
+      "r2": -0.0017333339728318187,
+      "mape_pct": 36.67711973420377
+    },
+    "rate_card": {
+      "mae": 183.54040110677548,
+      "rmse": 224.32334677933716,
+      "r2": 0.5698913439546838,
+      "mape_pct": 22.04201630719852
+    }
+  },
+  "data_sha256": "d223ef92841d871b26a6a148aaf755075a9bafc0856efe4f2051604768ecf64b",
+  "git_commit": "not a git repository yet",
+  "n_combinations": 490,
+  "n_train": 392,
+  "n_test": 98,
+  "learned_factors": {
+    "flightType": {
+      "economic": 1.0,
+      "firstClass": 1.785,
+      "premium": 1.39
+    },
+    "agency": {
+      "CloudFy": 1.0,
+      "FlyingDrops": 1.004,
+      "Rainbow": 1.001
+    }
+  }
+}
