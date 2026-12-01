@@ -1,0 +1,47 @@
+
+=== Readiness
+> GET /health/ready
+< 200  X-Request-ID: be3e78458542
+{"status":"ready","model_version":"2"}
+
+
+=== Model in service
+> GET /api/v1/model-info
+< 200  X-Request-ID: 382915240ce6
+{"name":"flight-price-regressor","version":"2","type":"log_linear_route","trained_at":"2026-11-30T19:16:08Z","mlflow_run_id":"8ccccb9b699747d88688a82449b61d5e","test_metrics":{"mae":35.6398,"rmse":43.9827,"r2":0.9835,"mape_pct":3.8652},"features":["from","to","route","flightType","agency","distance"],"data_sha256":"d223ef92841d871b26a6a148aaf755075a9bafc0856efe4f2051604768ecf64b"}
+
+
+=== One flight (real price in the data: 1434.38)
+> POST /api/v1/flights/predict
+> body: {"from": "Recife (PE)", "to": "Florianopolis (SC)", "flightType": "firstClass", "agency": "FlyingDrops"}
+< 200  X-Request-ID: a62db1c61803
+{"price":1391.01,"currency":"price units (not stated in the data)","input":{"from":"Recife (PE)","to":"Florianopolis (SC)","flightType":"firstClass","agency":"FlyingDrops"},"route":{"distance_km":676.53,"duration_h":1.76},"model":{"name":"flight-price-regressor","version":"2"},"request_id":"a62db1c61803"}
+
+
+=== Batch of two
+> POST /api/v1/flights/predict
+> body: [{"from": "Recife (PE)", "to": "Florianopolis (SC)", "flightType": "firstClass", "agency": "FlyingDrops"}, {"from": "Recife (PE)", "to": "Florianopolis (SC)", "flightType": "economic", "agency": "Rainbow"}]
+< 200  X-Request-ID: eb3f393ce4ea
+{"predictions":[{"price":1391.01,"currency":"price units (not stated in the data)","input":{"from":"Recife (PE)","to":"Florianopolis (SC)","flightType":"firstClass","agency":"FlyingDrops"},"route":{"distance_km":676.53,"duration_h":1.76}},{"price":776.84,"currency":"price units (not stated in the data)","input":{"from":"Recife (PE)","to":"Florianopolis (SC)","flightType":"economic","agency":"Rainbow"},"route":{"distance_km":676.53,"duration_h":1.76}}],"model":{"name":"flight-price-regressor","version":"2"},"request_id":"eb3f393ce4ea"}
+
+
+=== Missing field
+> POST /api/v1/flights/predict
+> body: {"from": "Recife (PE)", "to": "Natal (RN)", "flightType": "economic"}
+< 400  X-Request-ID: c18e7f248598
+{"error":"missing field(s): agency","status":400,"request_id":"c18e7f248598"}
+
+
+=== Route that doesn't exist
+> POST /api/v1/flights/predict
+> body: {"from": "Rio de Janeiro (RJ)", "to": "Salvador (BH)", "flightType": "economic", "agency": "Rainbow"}
+< 422  X-Request-ID: 873907cb0c58
+{"error":"no flights are sold from Rio de Janeiro (RJ) to Salvador (BH)","status":422,"request_id":"873907cb0c58"}
+
+
+=== Class the agency doesn't sell
+> POST /api/v1/flights/predict
+> body: {"from": "Recife (PE)", "to": "Natal (RN)", "flightType": "economic", "agency": "FlyingDrops"}
+< 422  X-Request-ID: a4bb34ffc960
+{"error":"FlyingDrops does not sell economic (sells: ['firstClass'])","status":422,"request_id":"a4bb34ffc960"}
+

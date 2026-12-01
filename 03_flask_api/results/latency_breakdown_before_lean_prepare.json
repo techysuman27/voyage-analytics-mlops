@@ -1,0 +1,7 @@
+{
+  "model_load_ms": 3119.6,
+  "validate_ms": 0.004,
+  "prepare_features_ms": 8.233,
+  "model_predict_ms": 7.16,
+  "full_flask_no_network_ms": 13.761
+}
