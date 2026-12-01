@@ -12,6 +12,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "09_recommendation_streamlit" / "app.py"
+# The CI image (Jenkins) installs only the API's packages: skip, don't fail, where Streamlit is absent
+pytest.importorskip("streamlit")
 pytestmark = pytest.mark.skipif(not (ROOT / "models" / "hotel_recommender" / "recommender.json").exists(),
                                 reason="models not exported")
 
