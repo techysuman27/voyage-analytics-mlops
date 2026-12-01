@@ -1,0 +1,24 @@
+# Docker Compose: describe the containers once, start them with one command.
+#
+#   docker compose -f 04_docker/compose.yaml up -d --build     (build if needed, start in background)
+#   docker compose -f 04_docker/compose.yaml ps                (status, including health)
+#   docker compose -f 04_docker/compose.yaml logs -f api       (follow the API's JSON log lines)
+#   docker compose -f 04_docker/compose.yaml down              (stop and remove the containers)
+#
+# Phase 11 adds the Streamlit app here as a second service that calls the API by its
+# service name (http://api:8000): containers in one compose project share a private network.
+name: voyage
+
+services:
+  api:
+    build:
+      context: ..                       # the repo root (paths below are relative to it)
+      dockerfile: 04_docker/Dockerfile.api
+    image: voyage-api:0.1.0
+    container_name: voyage-api
+    ports:
+      - "8000:8000"                     # this PC's port 8000 → the container's port 8000
+    environment:
+      THREADS: "4"
+    mem_limit: 512m                     # a hard ceiling, so one container can't starve the PC
+    restart: "no"                       # demo setup; Kubernetes handles restarts in Phase 7

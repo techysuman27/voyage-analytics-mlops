@@ -1,0 +1,15 @@
+# Packages the API container needs, and nothing else (no MLflow, Jupyter, Streamlit, charts).
+# Versions are PINNED to exactly what trained the model (setup/requirements-lock.txt):
+# a model saved by scikit-learn 1.9.1 must be loaded by scikit-learn 1.9.1, or predictions
+# can silently change. The image installs requirements-api.lock: this list PLUS every helper
+# package, all pinned (this file is the readable "what we need"; the .lock is "exactly what we get").
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+skops==0.16.0
+flask==3.1.3
+werkzeug==3.1.9
+waitress==3.0.2

@@ -1,0 +1,12 @@
+# Build-context filter for Dockerfile.api (Docker reads <Dockerfile name>.dockerignore).
+# Allow-list style: ignore EVERYTHING, then let back in only what the API image needs.
+# This keeps the 24 MB of CSVs, notebooks, charts and caches out of the build: faster
+# builds, smaller images, and no data or secrets copied by accident.
+*
+!04_docker/requirements-api.lock
+!pyproject.toml
+!src/
+!03_flask_api/voyage_api.py
+!03_flask_api/serve.py
+!models/flight_price/
+**/__pycache__

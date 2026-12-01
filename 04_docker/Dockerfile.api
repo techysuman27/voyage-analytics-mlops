@@ -1,0 +1,59 @@
+# syntax=docker/dockerfile:1
+# ─────────────────────────────────────────────────────────────────────────────
+# Voyage Analytics flight-price API (Phase 6)
+#
+# Build (from the repo root, which is the "build context"):
+#   docker build -f 04_docker/Dockerfile.api -t voyage-api:0.1.0 .
+# Run:
+#   docker run -d --name voyage-api -p 8000:8000 voyage-api:0.1.0
+#
+# Only the files listed in 04_docker/Dockerfile.api.dockerignore's allow-list are sent
+# to Docker: the API code, the shared package and the champion model. No data, no notebooks.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# 1. Base image: Debian Linux + Python 3.13, "slim" = without compilers and docs (much smaller)
+FROM python:3.13-slim
+
+# Python settings for containers: no .pyc files, logs printed immediately, no pip cache in the image
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+# 2. Dependencies FIRST. Docker caches each step ("layer"); this slow step is reused on every
+#    rebuild as long as requirements-api.txt doesn't change, even when the code does.
+#    requirements-api.lock pins EVERY package (incl. helpers) to the training versions;
+#    --no-deps = install exactly that list; `pip check` fails the build if anything is missing.
+COPY 04_docker/requirements-api.lock .
+RUN pip install --no-deps -r requirements-api.lock && pip check
+
+# 3. The shared `voyage` package (features.prepare, used by training AND serving)
+COPY pyproject.toml ./
+COPY src ./src
+RUN pip install --no-deps .
+
+# 4. The API code and the champion model (model.skops + model_card.json + catalog.json)
+COPY 03_flask_api/voyage_api.py 03_flask_api/serve.py ./api/
+COPY models/flight_price ./models/flight_price
+
+# 5. Run as an ordinary user, not root: if the app were ever compromised, the attacker
+#    couldn't change the system inside the container
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser
+USER appuser
+
+# 6. Settings read by serve.py. 0.0.0.0 = accept connections from outside the container
+ENV HOST=0.0.0.0 \
+    PORT=8000 \
+    THREADS=4 \
+    MODEL_DIR=/app/models/flight_price
+EXPOSE 8000
+
+# 7. Docker's own health check: asks /health/ready every 15 s (the slim image has no curl,
+#    so Python's urllib does it). The model takes a few seconds to load: hence start-period.
+HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \
+  CMD ["python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2).status == 200 else 1)"]
+
+# 8. Start the production server (waitress)
+CMD ["python", "api/serve.py"]

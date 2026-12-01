@@ -1,0 +1,11 @@
+Phase 6: does the health check catch a broken service?
+Container started from voyage-api:0.1.0 with MODEL_DIR pointing to a folder that does not exist.
+
+GET /health/live   -> 200 {"status":"alive"}                       (process is up)
+GET /health/ready  -> 503 {"error":"model not loaded", ...,
+                          "detail":"FileNotFoundError: [Errno 2] No such file or directory:
+                                    '/app/models/does-not-exist/model_card.json'"}
+log line           -> {"event": "model_load_failed", "error": "FileNotFoundError: ..."}
+docker inspect     -> Health.Status = "unhealthy" after 53 s (health-check log exit codes: 1 1 1 1 1)
+                      = 20 s start period + 3 failed checks 15 s apart, as configured.
+Normal image (real model): ready after 6.1 s, "healthy" after 15 s.

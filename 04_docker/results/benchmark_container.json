@@ -1,0 +1,24 @@
+{
+  "single_request_ms": {
+    "median": 8.87,
+    "p95": 17.55,
+    "min": 7.27,
+    "max": 34.34,
+    "n": 300
+  },
+  "batch_100_ms": {
+    "median": 17.86,
+    "p95": 38.79,
+    "per_flight_median": 0.179,
+    "n": 30
+  },
+  "concurrent_8_clients": {
+    "requests": 400,
+    "seconds": 4.02,
+    "requests_per_second": 99.5,
+    "median_ms": 69.09,
+    "p95_ms": 127.7,
+    "errors": 0
+  },
+  "note": "local machine (4 cores, 7.7 GB RAM), waitress with 4 threads, after 20 warm-up requests"
+}
