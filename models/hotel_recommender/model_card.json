@@ -1,0 +1,44 @@
+{
+  "registered_model": "hotel-recommender",
+  "registered_version": "2",
+  "mlflow_run_id": "694ec9b29b754827a86f0c3a3ae2925f",
+  "trained_at": "2026-12-01T04:38:22Z",
+  "purpose": "Ranks the 9 hotels for a traveller by their OWN past stays (popular hotels from their departure city fill the gaps), never the departure city's hotel, within an optional nightly budget. It shows a traveller's favourites; it does NOT predict their next trip (no model here beats a random pick at that).",
+  "chosen_model": "personal_frequency",
+  "weight_personal": 1.0,
+  "state_file": "recommender.json",
+  "test_metrics": {
+    "hit_at_1": 0.13012618296529968,
+    "hit_at_3": 0.39589905362776023,
+    "ndcg_at_3": 0.27891418142744834,
+    "mrr": 0.34517988583446,
+    "hotels_shown": 9
+  },
+  "gain_vs_random_hit_at_3": {
+    "value": 0.02089905362776025,
+    "ci95": [
+      -0.005126182965299685,
+      0.04692429022082019
+    ]
+  },
+  "gain_vs_popularity_hit_at_3": {
+    "value": 0.04100946372239748,
+    "ci95": [
+      0.007078075709779181,
+      0.07649842271293375
+    ]
+  },
+  "automatic_gate_passed": false,
+  "promotion": "manual",
+  "approval": {
+    "approved_by": "Suman Sadhukhan",
+    "approved_at": "2026-12-01T04:38:21Z",
+    "approval_reason": "Served as 'your favourites' (ranked by the traveller's own stays, budget, departure city), not as a next-trip prediction. Decision taken in the Phase 11 review after the corrected gate showed no gain over a random pick."
+  },
+  "limitations": [
+    "Not a prediction of the next trip: in this data no model beats a random pick at that (gain +0.021 hit@3, 95% CI -0.005 to +0.047).",
+    "9 hotels, one per city: suggesting a hotel means suggesting a destination.",
+    "Bookings are implicit signals (what people did), not ratings (what they liked).",
+    "No live availability or prices: nightly prices are the fixed historical ones."
+  ]
+}

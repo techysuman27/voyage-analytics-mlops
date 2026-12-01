@@ -35,10 +35,11 @@ COPY src ./src
 RUN pip install --no-deps .
 
 # 4. The API code and the champion models: flight price (model.skops + model_card.json + catalog.json)
-#    and, since Phase 10, the gender-label classifier
+#    and, since Phase 10/11, the gender-label classifier and the hotel recommender (plain JSON)
 COPY 03_flask_api/voyage_api.py 03_flask_api/serve.py ./api/
 COPY models/flight_price ./models/flight_price
 COPY models/gender_classifier ./models/gender_classifier
+COPY models/hotel_recommender ./models/hotel_recommender
 
 # 5. Run as an ordinary user, not root: if the app were ever compromised, the attacker
 #    couldn't change the system inside the container

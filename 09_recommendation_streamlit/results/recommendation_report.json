@@ -1,0 +1,70 @@
+{
+  "run_id": "694ec9b29b754827a86f0c3a3ae2925f",
+  "registered_version": "2",
+  "purpose": "Ranks the 9 hotels for a traveller by their OWN past stays (popular hotels from their departure city fill the gaps), never the departure city's hotel, within an optional nightly budget. It shows a traveller's favourites; it does NOT predict their next trip (no model here beats a random pick at that).",
+  "automatic_gate_passed": false,
+  "gate_reasons": [
+    "FAIL: gain over the stronger baseline (random (exact)) +0.021, 95% CI lower bound -0.005 (must be > 0)",
+    "PASS: hit@3 0.396 vs champion 0.396 (must be \u2265 0.386)"
+  ],
+  "promoted": true,
+  "manual_promotion": {
+    "quality_gate": "failed",
+    "model_type": "personal_frequency",
+    "gate_reasons": "FAIL: gain over the stronger baseline (random (exact)) +0.021, 95% CI lower bound -0.005 (must be > 0) | PASS: hit@3 0.396 vs champion 0.396 (must be \u2265 0.386)",
+    "purpose": "Ranks the 9 hotels for a traveller by their OWN past stays (popular hotels from their departure city fill the gaps), never the departure city's hotel, within an optional nightly budget. It shows a traveller's favourites; it does NOT predict their next trip (no model here beats a random pick at that).",
+    "promotion": "manual",
+    "approved_by": "Suman Sadhukhan",
+    "approved_at": "2026-12-01T04:38:21Z",
+    "approval_reason": "Served as 'your favourites' (ranked by the traveller's own stays, budget, departure city), not as a next-trip prediction. Decision taken in the Phase 11 review after the corrected gate showed no gain over a random pick."
+  },
+  "chosen_model": "personal_frequency",
+  "weight_personal": 1.0,
+  "test_metrics": {
+    "hit_at_1": 0.13012618296529968,
+    "hit_at_3": 0.39589905362776023,
+    "ndcg_at_3": 0.27891418142744834,
+    "mrr": 0.34517988583446,
+    "hotels_shown": 9
+  },
+  "test_baselines": {
+    "random (exact)": {
+      "hit_at_1": 0.125,
+      "hit_at_3": 0.375,
+      "ndcg_at_3": 0.2663662191964322,
+      "mrr": 0.3397321428571428,
+      "hotels_shown": 9
+    },
+    "global_popularity": {
+      "hit_at_1": 0.12302839116719243,
+      "hit_at_3": 0.3548895899053628,
+      "ndcg_at_3": 0.25444752605340587,
+      "mrr": 0.33515284662761,
+      "hotels_shown": 4
+    },
+    "origin_popularity": {
+      "hit_at_1": 0.11514195583596215,
+      "hit_at_3": 0.3588328075709779,
+      "ndcg_at_3": 0.25257917412404585,
+      "mrr": 0.33007830103650293,
+      "hotels_shown": 9
+    }
+  },
+  "gain_vs_popularity_hit_at_3": {
+    "value": 0.04100946372239748,
+    "ci95": [
+      0.007078075709779181,
+      0.07649842271293375
+    ]
+  },
+  "gain_vs_random_hit_at_3": {
+    "value": 0.02089905362776025,
+    "ci95": [
+      -0.005126182965299685,
+      0.04692429022082019
+    ]
+  },
+  "n_test_users": 1268,
+  "n_val_users": 1268,
+  "registry_matches_local": true
+}

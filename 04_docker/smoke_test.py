@@ -95,6 +95,14 @@ def main() -> None:
         bad = s.post(args.base + "/api/v1/users/gender/predict", json={"name": "123"}, timeout=5)
         check(bad.status_code == 400, f"gender bad request → {bad.status_code} (expected 400)")
 
+    # 4c. hotel suggestions (Phase 11), if this build includes them
+    h = s.post(args.base + "/api/v1/hotels/recommend", json={"origin": "Recife (PE)", "user_code": 0, "nights": 3},
+               timeout=10)
+    if h.status_code != 404:
+        recs = h.json().get("recommendations", [])
+        check(h.status_code == 200 and len(recs) == 3 and all(r["city"] != "Recife (PE)" for r in recs),
+              f"hotel suggestions from Recife: {[r['hotel'] for r in recs]}")
+
     # 5. parity with the local model on all 490 combinations
     if args.parity:
         sys.path.insert(0, str(ROOT / "src"))

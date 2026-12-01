@@ -1,0 +1,23 @@
+# The Streamlit app in Docker (Phase 11).
+#
+#   docker compose -f 09_recommendation_streamlit/compose.yml up -d --build    → http://localhost:8501
+#   docker compose -f 09_recommendation_streamlit/compose.yml down
+#
+# It calls the API on Kubernetes (Service on the PC's port 8080, which containers reach as
+# host.docker.internal:8080). To use the Docker Compose API from Phase 6 instead, set
+# API_URL=http://host.docker.internal:8000.
+name: voyage-ui
+
+services:
+  ui:
+    build:
+      context: ..
+      dockerfile: 09_recommendation_streamlit/Dockerfile.ui
+    image: voyage-ui:0.1.0
+    container_name: voyage-ui
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      API_URL: "http://host.docker.internal:8080"
+    mem_limit: 512m
+    restart: "no"

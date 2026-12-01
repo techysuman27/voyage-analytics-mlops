@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1
+# Streamlit app image (Phase 11). Build context = repo root; started by 09_recommendation_streamlit/compose.yml.
+# The app only calls the API (API_URL), so it needs no models and none of the ML libraries' heavy parts.
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+WORKDIR /app
+# Same versions as the training environment: the lock file is used as constraints
+COPY setup/requirements-lock.txt /tmp/lock.txt
+RUN pip install -c /tmp/lock.txt streamlit requests pandas && pip check
+COPY 09_recommendation_streamlit/app.py ./app.py
+# a few evaluation charts shown on the Insights tab
+COPY docs/images/p11_c02_hit_at_k.png docs/images/p3_c09_hotel_price_vs_rate.png docs/images/p4_c05_price_factors.png ./images/
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser
+USER appuser
+ENV API_URL=http://host.docker.internal:8080 IMAGES_DIR=/app/images
+EXPOSE 8501
+HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \
+  CMD ["python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).status == 200 else 1)"]
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]

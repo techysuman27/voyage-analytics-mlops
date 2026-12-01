@@ -10,4 +10,5 @@
 !03_flask_api/serve.py
 !models/flight_price/
 !models/gender_classifier/
+!models/hotel_recommender/
 **/__pycache__

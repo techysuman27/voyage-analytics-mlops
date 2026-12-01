@@ -46,7 +46,7 @@ if str(ROOT / "src") not in sys.path:          # local runs; in Docker the packa
     sys.path.insert(0, str(ROOT / "src"))
 from voyage import features  # noqa: E402
 
-API_VERSION = "1.2.0"   # 1.1.0 (Phase 7): X-Served-By header; 1.2.0 (Phase 10): gender-label endpoint
+API_VERSION = "1.3.0"   # 1.1.0: X-Served-By header; 1.2.0: gender-label endpoint; 1.3.0 (Phase 11): hotel suggestions
 HOSTNAME = socket.gethostname()   # in Kubernetes this is the pod's name
 MAX_BATCH = 100
 REQUIRED = ["from", "to", "flightType", "agency"]
@@ -148,11 +148,57 @@ class GenderLabelService:
         return out
 
 
+class HotelRecommenderService:
+    """Loads the exported hotel recommender (Phase 11): plain JSON counts, no pickle. Optional."""
+
+    def __init__(self, model_dir: Path):
+        from voyage.recommendation import Recommender
+        self.card = json.loads((Path(model_dir) / "model_card.json").read_text(encoding="utf-8"))
+        self.rec = Recommender.from_json(Path(model_dir) / self.card["state_file"])
+        self.cities = set(self.rec.cities)
+
+    def check(self, body) -> tuple[dict | None, str | None]:
+        if not isinstance(body, dict):
+            return None, "body must be a JSON object"
+        origin = body.get("origin")
+        if not isinstance(origin, str) or origin not in self.cities:
+            return None, f"'origin' must be one of {sorted(self.cities)}"
+        user = body.get("user_code")
+        if user is not None and (isinstance(user, bool) or not isinstance(user, int) or user < 0):
+            return None, "'user_code' must be a whole number ≥ 0, or null for a new traveller"
+        k = body.get("k", 3)
+        if isinstance(k, bool) or not isinstance(k, int) or not 1 <= k <= 8:
+            return None, "'k' must be a whole number from 1 to 8"
+        budget = body.get("max_nightly_price")
+        if budget is not None and (isinstance(budget, bool) or not isinstance(budget, (int, float)) or budget <= 0):
+            return None, "'max_nightly_price' must be a positive number or null"
+        nights = body.get("nights")
+        if nights is not None and (isinstance(nights, bool) or not isinstance(nights, int) or not 1 <= nights <= 30):
+            return None, "'nights' must be a whole number from 1 to 30, or null"
+        return {"origin": origin, "user_code": user, "k": k, "max_nightly_price": budget, "nights": nights}, None
+
+    def recommend(self, q: dict) -> dict:
+        known = q["user_code"] is not None and str(q["user_code"]) in self.rec.user_counts
+        recs = self.rec.recommend(q["user_code"] if known else None, q["origin"], k=q["k"],
+                                  max_nightly_price=q["max_nightly_price"], nights=q["nights"])
+        basis = ("your past stays (popular hotels from your city fill the gaps)" if known else
+                 f"popular with travellers from {q['origin']} (no booking history for this traveller)")
+        return {"recommendations": recs, "basis": basis, "known_traveller": known}
+
+
 # ---------------------------------------------------------------------------- the app
-def create_app(model_dir: str | Path | None = None, gender_model_dir: str | Path | None = None) -> Flask:
+def create_app(model_dir: str | Path | None = None, gender_model_dir: str | Path | None = None,
+               recommender_dir: str | Path | None = None) -> Flask:
     app = Flask("voyage_api")
     app.json.sort_keys = False
     model_dir = Path(model_dir or os.environ.get("MODEL_DIR", ROOT / "models" / "flight_price"))
+    rec_dir = Path(recommender_dir or os.environ.get("RECOMMENDER_DIR", ROOT / "models" / "hotel_recommender"))
+    try:
+        app.config["HOTELS"] = HotelRecommenderService(rec_dir)
+        log.info(json.dumps({"event": "recommender_loaded", "version": app.config["HOTELS"].card["registered_version"]}))
+    except Exception as e:  # noqa: BLE001 - optional model
+        app.config["HOTELS"] = None
+        log.warning(json.dumps({"event": "recommender_not_loaded", "error": f"{type(e).__name__}: {e}"}))
     gender_dir = Path(gender_model_dir or os.environ.get("GENDER_MODEL_DIR", ROOT / "models" / "gender_classifier"))
     try:
         app.config["GENDER"] = GenderLabelService(gender_dir)
@@ -208,7 +254,9 @@ def create_app(model_dir: str | Path | None = None, gender_model_dir: str | Path
                                       "GET /api/v1/model-info": "model in service",
                                       "GET /api/v1/catalog": "valid cities, routes, agency classes",
                                       "POST /api/v1/flights/predict": "flight price (object or list of objects)",
-                                      "POST /api/v1/users/gender/predict": "gender label from a name (see limitations)"}})
+                                      "POST /api/v1/users/gender/predict": "gender label from a name (see limitations)",
+                                      "GET /api/v1/hotels": "the hotel catalogue",
+                                      "POST /api/v1/hotels/recommend": "hotel suggestions for a traveller (favourites, not a prediction)"}})
 
     @app.get("/health/live")
     def live():
@@ -219,8 +267,10 @@ def create_app(model_dir: str | Path | None = None, gender_model_dir: str | Path
         if app.config["SERVICE"] is None:
             return error(503, "model not loaded", detail=app.config["LOAD_ERROR"])
         gender = app.config["GENDER"]
+        hotels_svc = app.config["HOTELS"]
         return jsonify({"status": "ready", "model_version": app.config["SERVICE"].card["registered_version"],
                         "gender_model_version": gender.card["registered_version"] if gender else None,
+                        "recommender_version": hotels_svc.card["registered_version"] if hotels_svc else None,
                         "api_version": API_VERSION, "served_by": HOSTNAME})
 
     @app.get("/api/v1/model-info")
@@ -235,7 +285,39 @@ def create_app(model_dir: str | Path | None = None, gender_model_dir: str | Path
                 "name": c["registered_model"], "version": c["registered_version"], "type": c["chosen_model"],
                 "test_metrics": {k: round(v, 4) for k, v in c["test_metrics"].items()},
                 "confidence_threshold": c["confidence_threshold"], "limitations": c["limitations"]}
+        hotels_svc = app.config["HOTELS"]
+        if hotels_svc:
+            c = hotels_svc.card
+            info["hotel_recommender"] = {
+                "name": c["registered_model"], "version": c["registered_version"], "type": c["chosen_model"],
+                "purpose": c["purpose"], "promotion": c["promotion"], "approval": c["approval"],
+                "test_metrics": {k: round(v, 4) for k, v in c["test_metrics"].items()},
+                "gain_vs_random_hit_at_3": c["gain_vs_random_hit_at_3"], "limitations": c["limitations"]}
         return jsonify(info)
+
+    @app.get("/api/v1/hotels")
+    def hotels_catalogue():
+        svc = app.config["HOTELS"]
+        if svc is None:
+            return error(503, "recommender not loaded")
+        return jsonify({"hotels": svc.rec.hotels})
+
+    @app.post("/api/v1/hotels/recommend")
+    def recommend_hotels():
+        svc = app.config["HOTELS"]
+        if svc is None:
+            return error(503, "recommender not loaded")
+        body = request.get_json(silent=True)
+        if body is None:
+            return error(400, "body must be JSON (Content-Type: application/json)")
+        q, msg = svc.check(body)
+        if msg:
+            return error(400 if "origin" not in msg else 422, msg)
+        out = svc.recommend(q)
+        model = {"name": svc.card["registered_model"], "version": svc.card["registered_version"]}
+        note = None if out["recommendations"] else "no hotel matches the budget"
+        return jsonify({**out, "purpose": svc.card["purpose"], "note": note, "model": model,
+                        "request_id": g.request_id})
 
     @app.post("/api/v1/users/gender/predict")
     def predict_gender():

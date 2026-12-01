@@ -1,0 +1,7 @@
+# Build context for the Streamlit image: only the app, the lock file and three charts
+*
+!setup/requirements-lock.txt
+!09_recommendation_streamlit/app.py
+!docs/images/p11_c02_hit_at_k.png
+!docs/images/p3_c09_hotel_price_vs_rate.png
+!docs/images/p4_c05_price_factors.png
