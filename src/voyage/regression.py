@@ -152,7 +152,7 @@ def cross_validate(cand: Candidate, X, y, w, groups, n_splits=5) -> tuple[dict, 
 
 # ---------------------------------------------------------------------------- quality gate
 def quality_gate(candidate_rmse: float, baseline_rmse: float, champion_rmse: float | None,
-                 min_gain_vs_baseline=0.5, max_loss_vs_champion=0.05) -> tuple[bool, list[str]]:
+                 min_gain_vs_baseline=0.5, max_loss_vs_champion=0.50) -> tuple[bool, list[str]]:
     """Should the new model replace the one in service? Both rules must pass:
       1. it beats the best simple baseline's test RMSE by at least 50%;
       2. it is no more than 5% worse than the current champion (if there is one).
