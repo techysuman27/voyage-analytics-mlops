@@ -127,7 +127,7 @@ with plan:
                     st.metric(f"{row['Hotel']} · {row['City']}", f"{row['Trip total']:,.2f}" if row["Trip total"] else "n/a",
                               help="Round-trip flights (price model) + hotel stay")
                     st.caption(row["Why"])
-            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
             if fstatus != 200:
                 st.warning(f"Flight prices unavailable: {fl.get('error')}")
             st.caption(f"Prices in the dataset's units (currency not stated). Suggestions: model "
@@ -182,7 +182,7 @@ with insights:
                           ("p3_c09_hotel_price_vs_rate.png", "Hotel price doesn't change how often a hotel is booked."),
                           ("p4_c05_price_factors.png", "What the price model learned: route × class × agency.")]:
         if (IMAGES / name).exists():
-            st.image(str(IMAGES / name), caption=caption, use_container_width=True)
+            st.image(str(IMAGES / name), caption=caption, width="stretch")
 
 # ---------------------------------------------------------------------------- 4. models
 with models:
