@@ -1,0 +1,12 @@
+# syntax=docker/dockerfile:1
+# CI image: a clean Python 3.13 with the API's exact packages + test tools + the repository's code.
+# Jenkins builds it for every commit and runs the test suite and the smoke tests inside it, so
+# tests never depend on what happens to be installed on the Jenkins machine.
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /src
+COPY 04_docker/requirements-api.lock 07_jenkins/requirements-ci.lock ./
+RUN pip install --no-deps -r requirements-api.lock -r requirements-ci.lock && pip check
+COPY . .
+# The data/raw CSVs are not in git, so tests that need them are skipped here (pytest says so)
+CMD ["python", "-m", "pytest", "-q"]

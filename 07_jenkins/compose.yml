@@ -1,0 +1,38 @@
+# Jenkins for the Voyage CI/CD pipeline (Phase 9).
+#
+#   powershell -ExecutionPolicy Bypass -File 07_jenkins\prepare_secrets.ps1   (once: password + kubeconfig)
+#   docker compose -f 07_jenkins/compose.yml up -d --build                    (UI: http://localhost:8082, user admin)
+#   docker compose -f 07_jenkins/compose.yml down                             (jobs and history are kept)
+name: voyage-jenkins
+
+services:
+  jenkins:
+    build:
+      context: ..
+      dockerfile: 07_jenkins/Dockerfile
+    image: voyage-jenkins:lts
+    container_name: voyage-ci-jenkins  # ("voyage-jenkins" is taken by a stopped container of the October build)
+    ports:
+      - "127.0.0.1:8082:8080"          # UI only reachable from this PC
+    env_file: .env                     # JENKINS_ADMIN_PASSWORD (generated, git-ignored)
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_home/casc.yaml
+      KUBECONFIG: /var/jenkins_home/.kube/config
+      # no setup wizard (casc.yaml configures everything); allow checking out the local repo
+      # (the git plugin blocks file:// paths by default); keep the Java heap small for this PC
+      JAVA_OPTS: >-
+        -Djenkins.install.runSetupWizard=false
+        -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
+        -Xmx512m
+    volumes:
+      - jenkins-home:/var/jenkins_home                     # jobs, build history, plugins' data
+      - //var/run/docker.sock:/var/run/docker.sock          # the PC's Docker engine (see NOTES: powerful!)
+      - ..:/repo:ro                                         # the git repository, read-only
+      - ./secrets/kubeconfig:/var/jenkins_home/.kube/config:ro   # access to the Kubernetes cluster
+    group_add:
+      - "0"                            # the docker socket is owned by group root inside the VM
+    mem_limit: 1200m
+    restart: "no"
+
+volumes:
+  jenkins-home:

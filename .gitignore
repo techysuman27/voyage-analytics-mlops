@@ -28,3 +28,7 @@ desktop.ini
 # Node (only used to build docs/submission/*.docx)
 node_modules/
 package-lock.json
+
+# Jenkins secrets (generated locally by 07_jenkins/prepare_secrets.ps1; NEVER commit)
+07_jenkins/.env
+07_jenkins/secrets/

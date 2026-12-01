@@ -1,0 +1,43 @@
+# Jenkins Configuration as Code (JCasC): the whole Jenkins setup in one file.
+# Read at start-up (CASC_JENKINS_CONFIG). Values like ${JENKINS_ADMIN_PASSWORD} come from
+# environment variables set in compose.yml from 07_jenkins/.env (git-ignored, never committed).
+jenkins:
+  systemMessage: "Voyage Analytics CI/CD (local). Pipeline defined in the repo's Jenkinsfile."
+  numExecutors: 1                      # one build at a time: this PC has 4 cores and little RAM
+  mode: NORMAL
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false        # nothing is visible without logging in
+
+unclassified:
+  location:
+    url: "http://localhost:8082/"
+
+# The pipeline job, defined in code (Job DSL). It reads the Jenkinsfile from the repository
+# mounted at /repo, and checks the repository for new commits every 2 minutes ("poll SCM").
+jobs:
+  - script: >
+      pipelineJob('voyage-api') {
+        description('Test, build, smoke-test and deploy the flight-price API on every new commit to main.')
+        logRotator { numToKeep(20) }
+        properties { disableConcurrentBuilds() }
+        triggers { scm('H/2 * * * *') }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('file:///repo') }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(false)
+          }
+        }
+      }

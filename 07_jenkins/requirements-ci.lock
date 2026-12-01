@@ -1,0 +1,12 @@
+# Test tools for the CI image, on top of 04_docker/requirements-api.lock (the API's exact packages).
+# Same versions as the training environment (setup/requirements-lock.txt).
+pytest==9.2.0
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0
+PyYAML==6.0.4
+requests==2.34.2
+urllib3==2.8.0
+certifi==2026.11.20
+idna==3.20
+charset-normalizer==3.5.3

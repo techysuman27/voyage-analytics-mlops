@@ -1,0 +1,3 @@
+# Build context for the Jenkins image: only its configuration (never the secrets folder)
+*
+!07_jenkins/casc.yaml

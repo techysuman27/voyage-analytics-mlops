@@ -1,0 +1,11 @@
+# Build context for the CI image: the code and tests, without data, charts, caches or secrets
+data/raw/*.csv
+data/raw/*.zip
+docs/
+**/__pycache__
+**/.pytest_cache
+**/.ipynb_checkpoints
+01_data_understanding/*.ipynb
+07_jenkins/.env
+07_jenkins/secrets/
+.git
