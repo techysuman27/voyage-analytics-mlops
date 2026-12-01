@@ -1,0 +1,16 @@
+{
+  "workers": 12,
+  "flights_per_request": 20,
+  "load_seconds": 180,
+  "cooldown_seconds": 150,
+  "pods_start": 2,
+  "pods_max": 5,
+  "pods_end": 2,
+  "seconds_to_max_pods": 80,
+  "cpu_pct_max": 295,
+  "req_per_s_first_15s": 86.8,
+  "req_per_s_last_30s_of_load": 136.0,
+  "median_ms_first_15s": 130.1,
+  "median_ms_last_30s_of_load": 82.5,
+  "errors_total": 0
+}

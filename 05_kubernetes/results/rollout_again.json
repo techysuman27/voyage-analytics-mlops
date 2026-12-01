@@ -1,0 +1,15 @@
+{
+  "from_image": "voyage-api:0.1.0",
+  "to_image": "voyage-api:0.1.1",
+  "rollout_seconds": 77.8,
+  "requests": 2424,
+  "succeeded": 2424,
+  "failed": 0,
+  "failures": {},
+  "api_versions_seen": {
+    "1.0.0": 1494,
+    "1.1.0": 930
+  },
+  "pods_that_answered": 5,
+  "history": "deployment.apps/voyage-api \nREVISION  CHANGE-CAUSE\n3         initial deploy voyage-api:0.1.0\n4         set image voyage-api:0.1.1"
+}

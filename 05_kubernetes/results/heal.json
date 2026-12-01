@@ -1,0 +1,19 @@
+{
+  "deleted": "voyage-api-8dd8b8674-6l5m9",
+  "pods_after": [
+    "voyage-api-8dd8b8674-jm2nm",
+    "voyage-api-8dd8b8674-q7z2x",
+    "voyage-api-8dd8b8674-wj7cf",
+    "voyage-api-8dd8b8674-xjjsg"
+  ],
+  "seconds_until_2_ready_again": 26.4,
+  "requests": 728,
+  "succeeded": 728,
+  "failed": 0,
+  "failures": {},
+  "api_versions_seen": {
+    "1.0.0": 728
+  },
+  "pods_that_answered": 1,
+  "history": "deployment.apps/voyage-api \nREVISION  CHANGE-CAUSE\n1         initial deploy voyage-api:0.1.0"
+}

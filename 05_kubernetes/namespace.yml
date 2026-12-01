@@ -1,0 +1,6 @@
+# A namespace is a named area inside the cluster: everything for this project lives in
+# "voyage", so it can be listed, limited or deleted in one go without touching anything else.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: voyage

@@ -1,0 +1,75 @@
+﻿# kubectl state after the Phase 7 demos (2026-12-01T01:34:25)
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/voyage-api   2/2     2            2           15m   api          voyage-api:0.1.1   app=voyage-api
+
+NAME                                    DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES             SELECTOR
+replicaset.apps/voyage-api-86999b9685   2         2         2       12m   api          voyage-api:0.1.1   app=voyage-api,pod-template-hash=86999b9685
+replicaset.apps/voyage-api-8dd8b8674    0         0         0       15m   api          voyage-api:0.1.0   app=voyage-api,pod-template-hash=8dd8b8674
+
+NAME                              READY   STATUS    RESTARTS   AGE     IP          NODE             NOMINATED NODE   READINESS GATES
+pod/voyage-api-86999b9685-w5hgv   1/1     Running   0          8m42s   10.1.0.24   docker-desktop   <none>           <none>
+pod/voyage-api-86999b9685-w95kw   1/1     Running   0          9m4s    10.1.0.23   docker-desktop   <none>           <none>
+
+NAME                 TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/voyage-api   LoadBalancer   10.98.226.53   localhost     8080:30588/TCP   15m   app=voyage-api
+
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/voyage-api   Deployment/voyage-api   cpu: 2%/60%   2         5         2          15m
+
+deployment.apps/voyage-api 
+REVISION  CHANGE-CAUSE
+3         initial deploy voyage-api:0.1.0
+4         set image voyage-api:0.1.1
+
+
+
+15m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled up replica set 
+voyage-api-8dd8b8674 from 0 to 2
+14m         Normal    Killing             pod/voyage-api-8dd8b8674-6l5m9       Stopping container api
+14m         Normal    SuccessfulRescale   horizontalpodautoscaler/voyage-api   New size: 4; reason: cpu resource 
+utilization (percentage of request) above target
+14m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled up replica set 
+voyage-api-8dd8b8674 from 2 to 4
+13m         Normal    Killing             pod/voyage-api-8dd8b8674-xjjsg       Stopping container api
+13m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled down replica set 
+voyage-api-8dd8b8674 from 4 to 2
+12m         Normal    Killing             pod/voyage-api-8dd8b8674-wj7cf       Stopping container api
+12m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled up replica set 
+voyage-api-86999b9685 from 0 to 1
+12m         Normal    Killing             pod/voyage-api-8dd8b8674-jm2nm       Stopping container api
+12m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled up replica set 
+voyage-api-86999b9685 from 1 to 2
+11m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled up replica set 
+voyage-api-86999b9685 from 2 to 4
+11m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled down replica set 
+voyage-api-8dd8b8674 from 2 to 1
+11m         Normal    Killing             pod/voyage-api-8dd8b8674-whw57       Stopping container api
+11m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled up replica set 
+voyage-api-86999b9685 from 4 to 5
+11m         Normal    Killing             pod/voyage-api-8dd8b8674-q7z2x       Stopping container api
+10m         Normal    SuccessfulRescale   horizontalpodautoscaler/voyage-api   New size: 4; reason: All metrics below 
+target
+10m         Normal    Killing             pod/voyage-api-86999b9685-f5vb6      Stopping container api
+10m         Normal    Killing             pod/voyage-api-86999b9685-zspsc      Stopping container api
+10m         Normal    ScalingReplicaSet   deployment/voyage-api                Scaled up replica set 
+voyage-api-8dd8b8674 from 1 to 2
+9m56s       Normal    Killing             pod/voyage-api-86999b9685-7bv7r      Stopping container api
+9m37s       Normal    Killing             pod/voyage-api-86999b9685-n89mc      Stopping container api
+9m17s       Normal    Killing             pod/voyage-api-86999b9685-c5xlp      Stopping container api
+8m44s       Normal    Killing             pod/voyage-api-8dd8b8674-z2l5b       Stopping container api
+8m26s       Normal    Killing             pod/voyage-api-8dd8b8674-4rwvq       Stopping container api
+8m5s        Normal    Killing             pod/voyage-api-8dd8b8674-6qlc6       Stopping container api
+7m48s       Normal    Killing             pod/voyage-api-8dd8b8674-vmqq7       Stopping container api
+6m58s       Normal    Killing             pod/voyage-api-86999b9685-zzvdp      Stopping container api
+6m57s       Normal    Killing             pod/voyage-api-86999b9685-d78ch      Stopping container api
+5m58s       Normal    SuccessfulRescale   horizontalpodautoscaler/voyage-api   New size: 5; reason: cpu resource 
+utilization (percentage of request) above target
+2m57s       Normal    SuccessfulRescale   horizontalpodautoscaler/voyage-api   New size: 2; reason: All metrics below 
+target
+2m57s       Normal    Killing             pod/voyage-api-86999b9685-c9jmb      Stopping container api
+2m57s       Normal    Killing             pod/voyage-api-86999b9685-kr585      Stopping container api
+2m57s       Normal    Killing             pod/voyage-api-86999b9685-scqv9      Stopping container api
+2m57s       Normal    ScalingReplicaSet   deployment/voyage-api                (combined from similar events): Scaled 
+down replica set voyage-api-86999b9685 from 5 to 2
+
+

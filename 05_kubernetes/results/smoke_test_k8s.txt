@@ -1,0 +1,13 @@
+﻿Smoke test against http://localhost:8080
+  ✅ ready after 0.1 s
+  ✅ serves flight-price-regressor v2 (expected v2)
+  ✅ Recife→Floria firstClass/FlyingDrops: 1391.01 vs real 1434.38 (3.0% off)
+  ✅ Floria→Recife firstClass/FlyingDrops: 1244.33 vs real 1292.29 (3.7% off)
+  ✅ Brasil→Floria firstClass/CloudFy: 1554.67 vs real 1487.52 (4.5% off)
+  ✅ bad request → 400 (expected 400): missing field(s): agency
+  ✅ bad request → 422 (expected 422): no flights are sold from Rio de Janeiro (RJ) to Salvador (BH
+  ✅ bad request → 422 (expected 422): FlyingDrops does not sell economic (sells: ['firstClass'])
+  ✅ unknown path → 404
+  ✅ all 490 combinations: container == local model (max difference 0.0)
+
+SMOKE TEST PASSED

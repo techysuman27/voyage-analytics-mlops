@@ -1,0 +1,23 @@
+# metrics-server = the official add-on that measures pod CPU/memory (the autoscaler needs it).
+#   kubectl apply -k 05_kubernetes/metrics-server
+#
+# components.yaml is the unmodified official release v0.9.1 (downloaded from
+# github.com/kubernetes-sigs/metrics-server/releases, sha256 3c7f57cd…c2a1). This file applies it
+# with ONE change, kept separate so it is visible:
+#
+#   --kubelet-insecure-tls   On Docker Desktop the node's certificate doesn't list the node's IP
+#                            (192.168.65.3), so metrics-server refused it: "x509: cannot validate
+#                            certificate for 192.168.65.3" (seen in its log). This flag skips that
+#                            one check between metrics-server and the node. Fine on a one-machine
+#                            local cluster; on a real cluster you would fix the certificates instead.
+resources:
+  - components.yaml
+patches:
+  - target:
+      kind: Deployment
+      name: metrics-server
+      namespace: kube-system
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --kubelet-insecure-tls

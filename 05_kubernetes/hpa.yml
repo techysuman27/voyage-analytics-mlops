@@ -1,0 +1,27 @@
+# HorizontalPodAutoscaler: adds pods when they get busy, removes them when it calms down.
+# "Busy" = average CPU above 60% of what each pod requested (250m → about 150m of CPU).
+# It reads CPU figures from metrics-server, so that must be installed (Phase 7 notes).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: voyage-api
+  namespace: voyage
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: voyage-api
+  minReplicas: 2           # never fewer than 2 (keeps the no-downtime guarantee)
+  maxReplicas: 5           # never more than 5 (protects this 4-core PC)
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0      # react to load at once
+    scaleDown:
+      stabilizationWindowSeconds: 60     # wait 1 min of calm before removing pods (default 5 min; shortened for the demo)

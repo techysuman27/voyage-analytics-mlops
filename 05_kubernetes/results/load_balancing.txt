@@ -1,0 +1,4 @@
+Load balancing check (2 pods, API 0.1.1, 100 requests each way)
+new connection per request: voyage-api-86999b9685-w5hgv: 47, voyage-api-86999b9685-w95kw: 53
+one kept-open connection:   voyage-api-86999b9685-w5hgv: 100
+=> the Service balances CONNECTIONS, not requests (why load_test.py reconnects every 20 requests)
