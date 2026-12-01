@@ -4,6 +4,10 @@
 #
 # Official Jenkins LTS image + three command-line tools the pipeline calls:
 #   * docker CLI  - talks to the PC's Docker engine through the mounted socket (builds, runs, tests)
+#                   + the buildx plugin, so builds use BuildKit like on the PC. (Without it, Phase 9
+#                   found, Docker falls back to the legacy builder: it ignores per-Dockerfile
+#                   .dockerignore files and keeps its cache as labelled intermediate images that
+#                   our clean-up step deleted, so every build reinstalled all packages.)
 #   * kubectl     - deploys to the Kubernetes cluster
 #   * git         - already in the image; reads the local repository
 # plus the plugins listed below, and the whole configuration as code (casc.yaml): no setup wizard,
@@ -22,7 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
  && curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.36/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes.gpg \
  && echo "deb [signed-by=/etc/apt/keyrings/kubernetes.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /" \
       > /etc/apt/sources.list.d/kubernetes.list \
- && apt-get update && apt-get install -y --no-install-recommends docker-ce-cli kubectl \
+ && apt-get update && apt-get install -y --no-install-recommends docker-ce-cli docker-buildx-plugin kubectl \
  && rm -rf /var/lib/apt/lists/*
 USER jenkins
 
