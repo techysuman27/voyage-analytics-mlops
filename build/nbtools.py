@@ -107,7 +107,9 @@ class Notebook:
         t0 = time.perf_counter()
         cmd = [sys.executable, "-m", "nbconvert", "--to", "notebook", "--execute", "--inplace",
                f"--ExecutePreprocessor.kernel_name={KERNEL}",
-               f"--ExecutePreprocessor.timeout={timeout}", str(path)]
+               f"--ExecutePreprocessor.timeout={timeout}",
+               "--ExecutePreprocessor.startup_timeout=180",   # kernel start can be slow when RAM is low
+               str(path)]
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode != 0:
             print(r.stderr[-3000:])
