@@ -1,0 +1,23 @@
+{
+  "source": "https://drive.google.com/file/d/1fd21ljY3KS3B6ZPITmSlDHVD2yff46OC/view",
+  "zip": {
+    "name": "travel_capstone.zip",
+    "bytes": 3141574,
+    "sha256": "20402e5ef1d562d2aad04728784fe0e5875a13f37504405e58e86dffaf72b1e9"
+  },
+  "files": {
+    "users.csv": {
+      "bytes": 51723,
+      "sha256": "d551fa03528b1c79e090ab6c3c4fa17eeed8d7e78dcfdf1a0cf65ecb51a68a56"
+    },
+    "flights.csv": {
+      "bytes": 24570411,
+      "sha256": "d223ef92841d871b26a6a148aaf755075a9bafc0856efe4f2051604768ecf64b"
+    },
+    "hotels.csv": {
+      "bytes": 2505538,
+      "sha256": "18b21c8e9ca406c6332b15446b2e6f1c10928df142fc70b3f3fd72abd35337d0"
+    }
+  },
+  "downloaded_utc": "2026-11-30T05:04:16Z"
+}

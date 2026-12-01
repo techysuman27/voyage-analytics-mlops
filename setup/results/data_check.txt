@@ -1,0 +1,138 @@
+
+==============================================================================
+A. Basics
+==============================================================================
+
+users: 1,340 rows × 5 columns
+    code        number   1,340 distinct  e.g. 0
+    company     text         5 distinct  e.g. '4You'
+    name        text     1,338 distinct  e.g. 'Roy Braun'
+    gender      text         3 distinct  e.g. 'male'
+    age         number      45 distinct  e.g. 21
+  ✅ users: 0 missing values
+  ✅ users: 0 exact duplicate rows
+
+flights: 271,888 rows × 10 columns
+    travelCode  number 135,944 distinct  e.g. 0
+    userCode    number   1,335 distinct  e.g. 0
+    from        text         9 distinct  e.g. 'Recife (PE)'
+    to          text         9 distinct  e.g. 'Florianopolis (SC)'
+    flightType  text         3 distinct  e.g. 'firstClass'
+    price       number     490 distinct  e.g. 1434.38
+    time        number      33 distinct  e.g. 1.76
+    distance    number      35 distinct  e.g. 676.53
+    agency      text         3 distinct  e.g. 'FlyingDrops'
+    date        text       999 distinct  e.g. '09/26/2019'
+  ✅ flights: 0 missing values
+  ✅ flights: 0 exact duplicate rows
+
+hotels: 40,552 rows × 8 columns
+    travelCode  number  40,552 distinct  e.g. 0
+    userCode    number   1,310 distinct  e.g. 0
+    name        text         9 distinct  e.g. 'Hotel A'
+    place       text         9 distinct  e.g. 'Florianopolis (SC)'
+    days        number       4 distinct  e.g. 4
+    price       number       9 distinct  e.g. 313.02
+    total       number      36 distinct  e.g. 1252.08
+    date        text       199 distinct  e.g. '09/26/2019'
+  ✅ hotels: 0 missing values
+  ✅ hotels: 0 exact duplicate rows
+
+→ meaning: no cleaning of blanks or duplicates is needed. That does not prove the values
+  make sense; sections B–F check that.
+
+==============================================================================
+B. Keys and joins
+==============================================================================
+  ✅ users.code is unique (one row per user)
+  ✅ every flight's userCode exists in users
+  ✅ every hotel booking's userCode exists in users
+  ✅ every travelCode has exactly 2 flight rows (135,944 trips)
+  ✅ both legs of a trip belong to the same user
+  ✅ the 2nd leg always flies back (A→B then B→A): every trip is a round trip
+  ✅ at most one hotel booking per trip
+  ✅ every hotel booking belongs to a known trip
+  ✅ hotel place = the trip's destination city (100%)
+  ✅ hotel check-in date = the outbound flight date (100%)
+  ℹ️  29.8% of trips include a hotel booking (40,552 of 135,944)
+  ℹ️  users with flights: 1,335 of 1,340; with hotel bookings: 1,310
+  ℹ️  trips per user: min 1, median 100, max 200
+
+→ meaning: users ─(userCode)→ flights ─(travelCode)→ hotels. One trip = 2 flight rows
+  (out + back) + 0 or 1 hotel row. Joining hotels to flights row-by-row would count each
+  hotel twice; join on the trip (outbound leg) instead. The hotel city IS the destination,
+  so recommending a hotel is the same as recommending a destination.
+
+==============================================================================
+C. Dates
+==============================================================================
+  ✅ all dates parse with the explicit format %m/%d/%Y
+  ℹ️  flights: 2019-09-26 → 2023-07-24; hotels: 2019-09-26 → 2023-07-13
+  ℹ️  outbound weekday: {'Thursday': 135944}
+  ℹ️  hotel check-in weekday: {'Thursday': 40552}
+  ℹ️  flight rows per year: {2019: 35826, 2020: 112571, 2021: 75363, 2022: 41761, 2023: 6367}
+  ℹ️  flight rows per month: busiest 11,762 (2019-10), last month 129 (2023-07)
+
+→ meaning: every trip starts on a Thursday, a sign the data is synthetic (generated).
+  Volume falls steeply after 2022, so a time-based split leaves a thin final test period;
+  the split must be chosen with that in mind. Always parse dates with the explicit format.
+
+==============================================================================
+D. Flight prices (the regression target)
+==============================================================================
+  ✅ 490 (from, to, flightType, agency) combinations; 0 of them have more than one price
+  ℹ️  70 routes between 9 cities; time and distance are fixed per route (max distinct per route: time 1, distance 1)
+  ℹ️  490 distinct prices in 271,888 rows; range 301.51 – 1754.17
+  ℹ️  which agency sells which class (rows):
+      flightType   economic  firstClass  premium
+      agency                                    
+      CloudFy         38656       38862    38860
+      FlyingDrops         0       38758        0
+      Rainbow         38810       38798    39144
+  ℹ️  same price both directions (A→B vs B→A): 0% of 490 pairs
+  ℹ️  average price per km by class: {'economic': 1.37, 'firstClass': 2.43, 'premium': 1.9}
+
+→ meaning: price is a fixed lookup of (from, to, class, agency). There is no noise, no
+  dependence on date, and time/distance just restate the route. Any flexible model will
+  score R² ≈ 1 on a random split, so a high score alone proves little. The honest tests are:
+  beat a simple lookup/linear baseline, and check combinations the model has NOT seen.
+  Direction matters (A→B ≠ B→A), so 'from' and 'to' must both be features.
+
+==============================================================================
+E. Hotels (the recommendation catalogue)
+==============================================================================
+  ✅ 9 hotels, exactly one per city (1:1)
+  ✅ each hotel has one fixed nightly price
+  ✅ total = price × days (100%)
+  ℹ️  stay length: {1: 10171, 2: 10110, 3: 10108, 4: 10163} (days: bookings)
+  ℹ️  bookings per hotel: {'Hotel K': 5094, 'Hotel CB': 5029, 'Hotel BD': 4829, 'Hotel AF': 4828, 'Hotel AU': 4467, 'Hotel BP': 4437, 'Hotel BW': 4333, 'Hotel Z': 4205, 'Hotel A': 3330}
+
+→ meaning: only 9 items to recommend, one per city, with fixed prices. A recommender must
+  beat 'recommend the most popular hotel' to be worth anything, and filtering by city
+  leaves a single choice. It is really a destination recommender.
+
+==============================================================================
+F. Users and the gender label (the classification target)
+==============================================================================
+  ℹ️  gender labels: {'male': 452, 'female': 448, 'none': 440} (three almost equal classes)
+  ℹ️  company vs gender: chi-square p = 0.37; age vs gender: ANOVA p = 0.62
+  ℹ️  first names: 616 distinct, 384 appear only once
+  ℹ️  male/female only: a first name points to one gender 99.3% of the time (only 6 of 484 names are shared)
+  ℹ️  including 'none': best possible in-sample match from first name 80.0%
+  ℹ️  2 full names are shared by different users:
+       code              name gender  age      company
+        316 Charlotte Johnson female   64         4You
+        496 Charlotte Johnson   none   51 Monsters CYA
+        309    David Robinson   male   33         4You
+        946    David Robinson   none   30 Acme Factory
+
+→ meaning: company and age carry no information about gender (p-values far above 0.05).
+  The first name strongly separates male from female, but 'none' is spread across all
+  names, so it can't be predicted from anything here. Most first names appear only once,
+  so the model must learn from spelling (letters), not memorise names. Names are personal
+  data: Phase 10 must explain this choice and its ethics.
+
+==============================================================================
+Summary
+==============================================================================
+  ✅ all checks passed

@@ -1,0 +1,30 @@
+# Raw data is downloaded by setup/01_get_data.py (fingerprints are kept in data/raw/MANIFEST.json)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/
+
+# MLflow's local store (runs are re-created by the training scripts)
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Jupyter / editor
+.virtual_documents/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (only used to build docs/submission/*.docx)
+node_modules/
+package-lock.json

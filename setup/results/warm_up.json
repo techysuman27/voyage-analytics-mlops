@@ -1,0 +1,16 @@
+{
+  "files": 400,
+  "blocked_first_pass": [
+    "fontTools\\qu2cu\\qu2cu.cp313-win_amd64.pyd",
+    "pyarrow\\_acero.cp313-win_amd64.pyd",
+    "sqlalchemy\\engine\\_util_cy.cp313-win_amd64.pyd"
+  ],
+  "still_blocked": [
+    "sqlalchemy\\engine\\_util_cy.cp313-win_amd64.pyd"
+  ],
+  "other_load_errors": {
+    "debugpy\\_vendored\\pydevd\\pydevd_attach_to_process\\attach_x86.dll": 193,
+    "debugpy\\_vendored\\pydevd\\pydevd_attach_to_process\\run_code_on_dllmain_x86.dll": 193,
+    "win32comext\\axdebug\\axdebug.pyd": -1
+  }
+}

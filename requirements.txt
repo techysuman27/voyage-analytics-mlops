@@ -1,0 +1,35 @@
+# Voyage Analytics: Python packages for the Windows development environment (Python 3.13)
+# Exact versions of everything installed are recorded in setup/requirements-lock.txt
+# (The Docker images get their own, smaller requirement files later: each image only
+#  installs what that one service needs.)
+
+# Data handling
+numpy
+pandas
+scipy              # statistics and hypothesis tests
+
+# Machine learning
+scikit-learn       # regression, classification, preprocessing pipelines, metrics
+joblib             # save / load trained models
+
+# MLOps
+mlflow             # experiment tracking + model registry (objective 7)
+flask              # the REST API (objective 2)
+requests           # call the API from tests, Streamlit and scripts
+pytest             # automated tests (run by Jenkins in objective 6)
+streamlit          # the web app (objective 9)
+
+# Charts
+matplotlib
+seaborn
+
+# Data download (same tool Colab uses)
+gdown
+
+# Notebooks
+jupyterlab
+ipykernel
+nbformat
+nbconvert
+nbclient
+tabulate           # pandas .to_markdown() for NOTES tables

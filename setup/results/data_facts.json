@@ -1,0 +1,96 @@
+{
+  "users": {
+    "gender_counts": {
+      "male": 452,
+      "female": 448,
+      "none": 440
+    },
+    "company_gender_chi2_p": 0.375,
+    "age_gender_anova_p": 0.6185,
+    "first_names": 616,
+    "first_names_seen_once": 384,
+    "first_name_purity_male_female": 0.9933,
+    "first_name_purity_3_class": 0.8
+  },
+  "flights": {
+    "rows": 271888,
+    "columns": [
+      "travelCode",
+      "userCode",
+      "from",
+      "to",
+      "flightType",
+      "price",
+      "time",
+      "distance",
+      "agency",
+      "date"
+    ],
+    "missing": 0,
+    "duplicates": 0
+  },
+  "hotels": {
+    "hotels": 9,
+    "nightly_price": {
+      "Hotel A": 313.02,
+      "Hotel AF": 139.1,
+      "Hotel AU": 312.83,
+      "Hotel BD": 242.88,
+      "Hotel BP": 247.62,
+      "Hotel BW": 60.39,
+      "Hotel CB": 165.99,
+      "Hotel K": 263.41,
+      "Hotel Z": 208.04
+    },
+    "bookings_per_hotel": {
+      "Hotel K": 5094,
+      "Hotel CB": 5029,
+      "Hotel BD": 4829,
+      "Hotel AF": 4828,
+      "Hotel AU": 4467,
+      "Hotel BP": 4437,
+      "Hotel BW": 4333,
+      "Hotel Z": 4205,
+      "Hotel A": 3330
+    }
+  },
+  "joins": {
+    "trips": 135944,
+    "trips_with_hotel": 40552,
+    "share_trips_with_hotel": 0.2983,
+    "users_with_flights": 1335,
+    "users_with_hotels": 1310,
+    "trips_per_user_median": 100.0
+  },
+  "dates": {
+    "flights_min": "2019-09-26",
+    "flights_max": "2023-07-24",
+    "hotels_min": "2019-09-26",
+    "hotels_max": "2023-07-13",
+    "outbound_weekdays": {
+      "Thursday": 135944
+    },
+    "flight_rows_per_year": {
+      "2019": 35826,
+      "2020": 112571,
+      "2021": 75363,
+      "2022": 41761,
+      "2023": 6367
+    }
+  },
+  "flights_price": {
+    "combinations": 490,
+    "combinations_with_more_than_one_price": 0,
+    "distinct_prices": 490,
+    "routes": 70,
+    "price_min": 301.51,
+    "price_max": 1754.17,
+    "same_price_both_directions": 0.0,
+    "price_per_km_by_class": {
+      "economic": 1.37,
+      "firstClass": 2.43,
+      "premium": 1.9
+    }
+  },
+  "checks_failed": []
+}
